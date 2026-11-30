@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "EggIME";
+"CFBundleName" = "EggIME";
+"local.eggime.inputmethod.EggIME.Bopomofo" = "EggIME";
+"local.eggime.inputmethod.EggIME.PlainBopomofo" = "EggIME (Plain Bopomofo)";

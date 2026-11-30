@@ -1,0 +1,13 @@
+.DS_Store
+.build/
+.swiftpm/
+Build/
+ResourcesAI/Python/
+ResourcesAI/model/
+__pycache__/
+*.pyc
+*.zip
+Verification/*
+!Verification/*-fixtures.json
+
+preview.html

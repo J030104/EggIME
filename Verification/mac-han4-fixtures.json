@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "policy": "User-supplied c04 is ㄏㄢˋ (Taiwan conjunction reading 和), never replaced with ck6. Ordinary candidate selection at the Chinese segment boundary is allowed. Preserve every manual space; no deletion/retyping or engine mutation.",
+  "fixtures": [
+    {"id":"han4-alone","segments":[{"keys":"c04","text":"和","chinese":true}],"expected":"和"},
+    {"id":"mac-spaced-windows","segments":[{"keys":"mac ","text":"mac ","chinese":false},{"keys":"c04","text":"和","chinese":true},{"keys":" windows","text":" windows","chinese":false}],"expected":"mac 和 windows"},
+    {"id":"mac-unspaced-windows","segments":[{"keys":"mac","text":"mac","chinese":false},{"keys":"c04","text":"和","chinese":true},{"keys":"windows","text":"windows","chinese":false}],"expected":"mac和windows"},
+    {"id":"mac-unspaced-suffix","segments":[{"keys":"mac","text":"mac","chinese":false},{"keys":"c04","text":"和","chinese":true}],"expected":"mac和"},
+    {"id":"mac-spaced-suffix","segments":[{"keys":"mac ","text":"mac ","chinese":false},{"keys":"c04","text":"和","chinese":true}],"expected":"mac 和"},
+    {"id":"mac-unspaced-suffix-tone-then-space","segments":[{"keys":"mac","text":"mac","chinese":false},{"keys":"c04","text":"和","chinese":true},{"keys":" ","text":" ","chinese":false}],"expected":"mac和 "},
+    {"id":"mac-spaced-suffix-tone-then-space","segments":[{"keys":"mac ","text":"mac ","chinese":false},{"keys":"c04","text":"和","chinese":true},{"keys":" ","text":" ","chinese":false}],"expected":"mac 和 "},
+    {"id":"mac-tone-space-windows","segments":[{"keys":"mac","text":"mac","chinese":false},{"keys":"c04","text":"和","chinese":true},{"keys":" windows","text":" windows","chinese":false}],"expected":"mac和 windows"}
+  ]
+}

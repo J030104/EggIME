@@ -1,0 +1,29 @@
+{
+  "upstream": "https://github.com/openvanilla/McBopomofo",
+  "commit": "18e2060dd5d0b511753ad79a8fe0d112e944f1af",
+  "dataBuild": "make data.txt associated-phrases-v2.txt",
+  "dataBuildDirectory": "isolated copy of Source/Data from the pinned commit",
+  "installedZingResourcesUsed": false,
+  "files": [
+    {
+      "path": "LICENSE-McBopomofo.txt",
+      "bytes": 1083,
+      "sha256": "72ed32193b0c629def66df63791b2fb125946b593a3251380e6b949488f47b72"
+    },
+    {
+      "path": "LICENSE-libtabe.txt",
+      "bytes": 3780,
+      "sha256": "1658a87d4139a1a5b3b5b83a8caad2348da8c76909dac845481b3355b210f9a4"
+    },
+    {
+      "path": "associated-phrases-v2.txt",
+      "bytes": 4127885,
+      "sha256": "fb11658e7f398a5f3a8c5abc4fd0d06427ab3f4c08be097abe5dad7dd8fff728"
+    },
+    {
+      "path": "data.txt",
+      "bytes": 7538347,
+      "sha256": "b23591855caa5091cd618e84aa7546663e4beffbf131886af2f103e19f927768"
+    }
+  ]
+}

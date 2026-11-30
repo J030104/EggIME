@@ -1,0 +1,13 @@
+{
+  "format": "canonical_word<TAB>integer_frequency_per_billion",
+  "entries": 294130,
+  "wordfreq_version": "3.1.1",
+  "wordfreq_source": "https://github.com/rspeer/wordfreq",
+  "frequency_data_license": "CC-BY-SA-4.0",
+  "wordfreq_code_license": "Apache-2.0",
+  "wordfreq_English_data_sha256": "dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c",
+  "web2_sha256": "be41ad97963bf8dabedd5871d5d691596175269d540956b0f9965a885c2bbab9",
+  "derived_dictionary_sha256": "c06c4a2a27530f74a6975a60c5abefcee75f5b31c2c85ec05b96ee2e52ed7188",
+  "transformation": "ASCII English headwords from macOS web2, plus valid headwords among wordfreq's first 100000 English tokens; normalize curly apostrophes, deduplicate case-insensitively, assign wordfreq per-billion frequencies (minimum 1), sort by lowercase key.",
+  "attribution": "Robyn Speer; the upstream wordfreq NOTICE credits SUBTLEX authors, Google Books Ngram Viewer, Leeds Internet Corpus, Wikipedia, ParaCrawl, OPUS/OpenSubtitles and other contributors. Preserve NOTICE and licenses."
+}

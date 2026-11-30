@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "policy": "REA §7.1 protects ASCII punctuation in English/number context and paired delimiter width; Shift double quote remains halfwidth. Ordinary reviewed Chinese segment selection allowed, no deletion/retyping.",
+  "fixtures": [
+    {"id":"english-apostrophe-dont","englishOnly":false,"segments":[{"keys":"don't","text":"don't","chinese":false}],"expected":"don't"},
+    {"id":"email","englishOnly":false,"segments":[{"keys":"user@example.com","text":"user@example.com","chinese":false}],"expected":"user@example.com"},
+    {"id":"url","englishOnly":false,"segments":[{"keys":"https://example.com/a-b?q=1","text":"https://example.com/a-b?q=1","chinese":false}],"expected":"https://example.com/a-b?q=1"},
+    {"id":"windows-path","englishOnly":false,"segments":[{"keys":"C:\\Tools\\EggIME","text":"C:\\Tools\\EggIME","chinese":false}],"expected":"C:\\Tools\\EggIME"},
+    {"id":"chinese-parenthesis-english-inside","englishOnly":false,"segments":[{"keys":"su3cl3","text":"你好","chinese":true},{"keys":"(mac)","text":"（mac）","chinese":false}],"expected":"你好（mac）"},
+    {"id":"english-parenthesis-chinese-inside","englishOnly":false,"segments":[{"keys":"Hello(","text":"Hello(","chinese":false},{"keys":"su3cl3","text":"你好","chinese":true},{"keys":")","text":")","chinese":false}],"expected":"Hello(你好)"},
+    {"id":"chinese-brackets-english-inside","englishOnly":false,"segments":[{"keys":"su3cl3","text":"你好","chinese":true},{"keys":"[mac]","text":"「mac」","chinese":false}],"expected":"你好「mac」"},
+    {"id":"english-brackets-chinese-inside","englishOnly":false,"segments":[{"keys":"Hello[","text":"Hello[","chinese":false},{"keys":"su3cl3","text":"你好","chinese":true},{"keys":"]","text":"]","chinese":false}],"expected":"Hello[你好]"},
+    {"id":"chinese-prefix-half-double-quotes","englishOnly":false,"segments":[{"keys":"su3cl3","text":"你好","chinese":true},{"keys":"\"mac\"","text":"\"mac\"","chinese":false}],"expected":"你好\"mac\""},
+    {"id":"english-only-apostrophe-email-url","englishOnly":true,"segments":[{"keys":"don't user@example.com https://example.com/a-b?q=1","text":"don't user@example.com https://example.com/a-b?q=1","chinese":false}],"expected":"don't user@example.com https://example.com/a-b?q=1"}
+  ]
+}

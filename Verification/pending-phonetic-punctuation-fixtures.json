@@ -1,0 +1,335 @@
+{
+  "policy": "User types u3ru/ without Space, then a non-phonetic punctuation exit. Complete legal Chinese before punctuation; do not freeze ASCII keys. Manual homophone selection allowed without deletion/retyping.",
+  "fixtures": [
+    {
+      "id": "empty.question",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 44,
+      "text": "?",
+      "shift": true,
+      "expected": "已經？",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.colon",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 41,
+      "text": ":",
+      "shift": true,
+      "expected": "已經：",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.leftBracket",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 33,
+      "text": "[",
+      "shift": false,
+      "expected": "已經「",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.quote",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 39,
+      "text": "'",
+      "shift": false,
+      "expected": "已經、",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.backslash",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 42,
+      "text": "\\",
+      "shift": false,
+      "expected": "已經、",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.equals",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 24,
+      "text": "=",
+      "shift": false,
+      "expected": "已經＝",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.doubleQuote",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 39,
+      "text": "\"",
+      "shift": true,
+      "expected": "已經\"",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.leftBrace",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 33,
+      "text": "{",
+      "shift": true,
+      "expected": "已經『",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.verticalBar",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 42,
+      "text": "|",
+      "shift": true,
+      "expected": "已經｜",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.emDash",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 27,
+      "text": "_",
+      "shift": true,
+      "expected": "已經—",
+      "kind": "exact"
+    },
+    {
+      "id": "empty.symbolList",
+      "prefixKeys": "",
+      "prefixText": "",
+      "keyCode": 50,
+      "text": "`",
+      "shift": false,
+      "expected": "已經",
+      "kind": "symbolList"
+    },
+    {
+      "id": "chinese.question",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 44,
+      "text": "?",
+      "shift": true,
+      "expected": "你好已經？",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.colon",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 41,
+      "text": ":",
+      "shift": true,
+      "expected": "你好已經：",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.leftBracket",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 33,
+      "text": "[",
+      "shift": false,
+      "expected": "你好已經「",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.quote",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 39,
+      "text": "'",
+      "shift": false,
+      "expected": "你好已經、",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.backslash",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 42,
+      "text": "\\",
+      "shift": false,
+      "expected": "你好已經、",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.equals",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 24,
+      "text": "=",
+      "shift": false,
+      "expected": "你好已經＝",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.doubleQuote",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 39,
+      "text": "\"",
+      "shift": true,
+      "expected": "你好已經\"",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.leftBrace",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 33,
+      "text": "{",
+      "shift": true,
+      "expected": "你好已經『",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.verticalBar",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 42,
+      "text": "|",
+      "shift": true,
+      "expected": "你好已經｜",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.emDash",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 27,
+      "text": "_",
+      "shift": true,
+      "expected": "你好已經—",
+      "kind": "exact"
+    },
+    {
+      "id": "chinese.symbolList",
+      "prefixKeys": "su3cl3",
+      "prefixText": "你好",
+      "keyCode": 50,
+      "text": "`",
+      "shift": false,
+      "expected": "你好已經",
+      "kind": "symbolList"
+    },
+    {
+      "id": "english.question",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 44,
+      "text": "?",
+      "shift": true,
+      "expected": "Hello已經？",
+      "kind": "exact"
+    },
+    {
+      "id": "english.colon",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 41,
+      "text": ":",
+      "shift": true,
+      "expected": "Hello已經：",
+      "kind": "exact"
+    },
+    {
+      "id": "english.leftBracket",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 33,
+      "text": "[",
+      "shift": false,
+      "expected": "Hello已經「",
+      "kind": "exact"
+    },
+    {
+      "id": "english.quote",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 39,
+      "text": "'",
+      "shift": false,
+      "expected": "Hello已經、",
+      "kind": "exact"
+    },
+    {
+      "id": "english.backslash",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 42,
+      "text": "\\",
+      "shift": false,
+      "expected": "Hello已經、",
+      "kind": "exact"
+    },
+    {
+      "id": "english.equals",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 24,
+      "text": "=",
+      "shift": false,
+      "expected": "Hello已經＝",
+      "kind": "exact"
+    },
+    {
+      "id": "english.doubleQuote",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 39,
+      "text": "\"",
+      "shift": true,
+      "expected": "Hello已經\"",
+      "kind": "exact"
+    },
+    {
+      "id": "english.leftBrace",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 33,
+      "text": "{",
+      "shift": true,
+      "expected": "Hello已經『",
+      "kind": "exact"
+    },
+    {
+      "id": "english.verticalBar",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 42,
+      "text": "|",
+      "shift": true,
+      "expected": "Hello已經｜",
+      "kind": "exact"
+    },
+    {
+      "id": "english.emDash",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 27,
+      "text": "_",
+      "shift": true,
+      "expected": "Hello已經—",
+      "kind": "exact"
+    },
+    {
+      "id": "english.symbolList",
+      "prefixKeys": "Hello",
+      "prefixText": "Hello",
+      "keyCode": 50,
+      "text": "`",
+      "shift": false,
+      "expected": "Hello已經",
+      "kind": "symbolList"
+    }
+  ]
+}
