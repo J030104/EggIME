@@ -25,6 +25,7 @@ final class HeApplicationController: NSObject {
         if demo == nil { demo = HeDemoWindowController() }
         demo?.show()
     }
+    @objc func checkForUpdates(_ sender: Any?) { activeInputController?.flushForUserInterface(); GitHubUpdater.shared.check() }
     func stop() { activeInputController?.flushForUserInterface(); reranker.stop() }
 
     func installMainMenu() {
@@ -34,6 +35,7 @@ final class HeApplicationController: NSObject {
         let app = NSMenu(title: "蛋注音")
         appItem.submenu = app
         add("關於蛋注音", #selector(showAbout(_:)), to: app)
+        add("檢查更新…", #selector(checkForUpdates(_:)), to: app)
         app.addItem(.separator())
         add("偏好設定…", #selector(showPreferences(_:)), key: ",", to: app)
         add("管理詞彙…", #selector(showVocabulary(_:)), to: app)
@@ -88,6 +90,7 @@ final class HeInputMenuController: NSObject {
         add("快捷文字…", #selector(showSnippets(_:)), to: menu)
         add("蛋注音偏好設定…", #selector(showPreferences(_:)), to: menu)
         add("關於蛋注音", #selector(showAbout(_:)), to: menu)
+        add("檢查更新…", #selector(checkForUpdates(_:)), to: menu)
         let status = NSMenuItem(title: HeApplicationController.shared.reranker.statusDescription, action: nil, keyEquivalent: "")
         status.isEnabled = false
         menu.addItem(.separator())
@@ -125,5 +128,6 @@ final class HeInputMenuController: NSObject {
     @objc private func showPreferences(_ sender: Any?) { HeApplicationController.shared.showPreferences(sender) }
     @objc private func showVocabulary(_ sender: Any?) { HeApplicationController.shared.showVocabulary(sender) }
     @objc private func showSnippets(_ sender: Any?) { HeApplicationController.shared.showSnippets(sender) }
+    @objc private func checkForUpdates(_ sender: Any?) { HeApplicationController.shared.checkForUpdates(sender) }
     @objc private func showAbout(_ sender: Any?) { HeApplicationController.shared.showAbout(sender) }
 }

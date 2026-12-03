@@ -12,4 +12,4 @@ CLT_LIBRARIES='/Library/Developer/CommandLineTools/Library/Developer/usr/lib'
 if [[ -d "$CLT_FRAMEWORKS/Testing.framework" ]]; then
     OPTIONS+=(-Xswiftc -F -Xswiftc "$CLT_FRAMEWORKS" -Xlinker -rpath -Xlinker "$CLT_FRAMEWORKS" -Xlinker -rpath -Xlinker "$CLT_LIBRARIES")
 fi
-swift test "${OPTIONS[@]}"
+swift test "${OPTIONS[@]}" "$@"

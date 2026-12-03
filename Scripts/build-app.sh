@@ -23,6 +23,7 @@ BIN_DIR="$(swift build "${BUILD_OPTIONS[@]}" --show-bin-path)"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/EggIME" "$APP/Contents/MacOS/EggIME"
 cp "$PROJECT_ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
+cp "$PROJECT_ROOT/Resources/validate-update.py" "$PROJECT_ROOT/Resources/update-install.sh" "$APP/Contents/Resources/"
 for localization in "$PROJECT_ROOT/Resources/"*.lproj; do
     if [[ -d "$localization" ]]; then ditto "$localization" "$APP/Contents/Resources/$(basename "$localization")"; fi
 done

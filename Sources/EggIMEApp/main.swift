@@ -280,6 +280,26 @@ if arguments.contains("--help") {
     print("蛋注音 EggIME\n  --preferences  開啟偏好設定\n  --demo         開啟獨立試打視窗\n  --status       查看蛋注音的系統輸入來源狀態\n  --register     註冊並啟用本 .app，不切換目前輸入來源\n  --self-check   不開視窗，檢查詞庫、模型檔與混合輸入（0 通過／1 未通過／2 無法測試）\n  --version      顯示版本")
     exit(0)
 }
+if arguments.contains("--update-source-check") || arguments.contains("--update-download-check") {
+    Task {
+        do {
+            var request = URLRequest(url: URL(string: "https://api.github.com/repos/J030104/EggIME/releases/latest")!)
+            request.timeoutInterval = 30; request.cachePolicy = .reloadIgnoringLocalCacheData
+            request.setValue("EggIME-Updater", forHTTPHeaderField: "User-Agent")
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw UpdateError.download }
+            let release = try JSONDecoder().decode(GitHubRelease.self, from: data)
+            let asset = try release.verifiedAsset()
+            var result: [String: Any] = ["passed": true, "tag": release.tag_name, "asset": asset.name, "installed": false]
+            if arguments.contains("--update-download-check") {
+                let folder = try await GitHubUpdater.prepare(release, asset: asset)
+                result["preparedPackage"] = folder.path
+            }
+            HeInputSourceRegistration.emit(result); exit(0)
+        } catch { HeInputSourceRegistration.emit(["passed": false, "error": error.localizedDescription]); exit(1) }
+    }
+    dispatchMain()
+}
 if arguments.contains("--version") { print(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.2.0"); exit(0) }
 if arguments.contains("--self-check") { exit(HeSelfCheck.run()) }
 if arguments.contains("--editor-check") { exit(MainActor.assumeIsolated { HeSelfCheck.editor() }) }
