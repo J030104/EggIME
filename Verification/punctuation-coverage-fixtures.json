@@ -1109,9 +1109,9 @@
       "prefixKeys": "su3cl3",
       "prefixText": "你好",
       "kind": "exact",
-      "evidence": "REA official-behavior §7.1",
+      "evidence": "macOS 26.6.2 Traditional Zhuyin native engine; Verification/mac-symbol-fixtures.json",
       "bopomofoOutput": false,
-      "expected": "你好\""
+      "expected": "你好“"
     },
     {
       "id": "physical-option.chinese.quote",
@@ -1382,7 +1382,7 @@
       "kind": "exact",
       "evidence": "REA official-behavior §7.1",
       "bopomofoOutput": false,
-      "expected": "你好—"
+      "expected": "你好＿"
     },
     {
       "id": "physical-option.chinese.minus",
@@ -2858,7 +2858,7 @@
       "kind": "exact",
       "evidence": "REA official-behavior §7.1",
       "bopomofoOutput": false,
-      "expected": "你好︿"
+      "expected": "你好＾"
     },
     {
       "id": "digit-shift-full.chinese.7",

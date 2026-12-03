@@ -10,7 +10,7 @@
     {"id":"english-parenthesis-chinese-inside","englishOnly":false,"segments":[{"keys":"Hello(","text":"Hello(","chinese":false},{"keys":"su3cl3","text":"你好","chinese":true},{"keys":")","text":")","chinese":false}],"expected":"Hello(你好)"},
     {"id":"chinese-brackets-english-inside","englishOnly":false,"segments":[{"keys":"su3cl3","text":"你好","chinese":true},{"keys":"[mac]","text":"「mac」","chinese":false}],"expected":"你好「mac」"},
     {"id":"english-brackets-chinese-inside","englishOnly":false,"segments":[{"keys":"Hello[","text":"Hello[","chinese":false},{"keys":"su3cl3","text":"你好","chinese":true},{"keys":"]","text":"]","chinese":false}],"expected":"Hello[你好]"},
-    {"id":"chinese-prefix-half-double-quotes","englishOnly":false,"segments":[{"keys":"su3cl3","text":"你好","chinese":true},{"keys":"\"mac\"","text":"\"mac\"","chinese":false}],"expected":"你好\"mac\""},
+    {"id":"chinese-prefix-mac-double-quotes","englishOnly":false,"segments":[{"keys":"su3cl3","text":"你好","chinese":true},{"keys":"\"mac\"","text":"“mac”","chinese":false}],"expected":"你好“mac”"},
     {"id":"english-only-apostrophe-email-url","englishOnly":true,"segments":[{"keys":"don't user@example.com https://example.com/a-b?q=1","text":"don't user@example.com https://example.com/a-b?q=1","chinese":false}],"expected":"don't user@example.com https://example.com/a-b?q=1"}
   ]
 }

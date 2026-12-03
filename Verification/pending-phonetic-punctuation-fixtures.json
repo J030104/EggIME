@@ -68,7 +68,7 @@
       "keyCode": 39,
       "text": "\"",
       "shift": true,
-      "expected": "已經\"",
+      "expected": "已經“",
       "kind": "exact"
     },
     {
@@ -98,7 +98,7 @@
       "keyCode": 27,
       "text": "_",
       "shift": true,
-      "expected": "已經—",
+      "expected": "已經＿",
       "kind": "exact"
     },
     {
@@ -178,7 +178,7 @@
       "keyCode": 39,
       "text": "\"",
       "shift": true,
-      "expected": "你好已經\"",
+      "expected": "你好已經“",
       "kind": "exact"
     },
     {
@@ -208,7 +208,7 @@
       "keyCode": 27,
       "text": "_",
       "shift": true,
-      "expected": "你好已經—",
+      "expected": "你好已經＿",
       "kind": "exact"
     },
     {
@@ -288,7 +288,7 @@
       "keyCode": 39,
       "text": "\"",
       "shift": true,
-      "expected": "Hello已經\"",
+      "expected": "Hello已經“",
       "kind": "exact"
     },
     {
@@ -318,7 +318,7 @@
       "keyCode": 27,
       "text": "_",
       "shift": true,
-      "expected": "Hello已經—",
+      "expected": "Hello已經＿",
       "kind": "exact"
     },
     {

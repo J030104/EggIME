@@ -4,7 +4,7 @@
   <p><strong>中文、English，一句話順順打。</strong></p>
   <p>熟悉的大千注音 · 中英混輸 · Tab 英文補全</p>
   <p>
-    <a href="https://github.com/J030104/EggIME/releases/latest"><img src="https://img.shields.io/badge/下載-v1.1.0-F7CA40?style=for-the-badge&labelColor=29251C" alt="下載 v1.1.0"></a>
+    <a href="https://github.com/J030104/EggIME/releases/latest"><img src="https://img.shields.io/badge/下載-v1.2.0-F7CA40?style=for-the-badge&labelColor=29251C" alt="下載 v1.2.0"></a>
     <a href="#快速開始"><img src="https://img.shields.io/badge/macOS-Apple_silicon-29251C?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple silicon"></a>
   </p>
   <p><a href="#看它怎麼打">看實際操作</a> · <a href="#快速開始">安裝</a> · <a href="docs/DEVELOPMENT.md">原始碼與建置</a></p>
@@ -34,7 +34,7 @@
 
 **Apple silicon（M 系列）· macOS 26 以上**
 
-1. [下載最新版本](https://github.com/J030104/EggIME/releases/latest)的 `EggIME-1.1.0-macOS-arm64.zip`，解壓縮。
+1. [下載最新版本](https://github.com/J030104/EggIME/releases/latest)的 `EggIME-1.2.0-macOS-arm64.zip`，解壓縮。
 2. 按兩下 `install.command`。更新前，先切換到其他輸入法並關閉蛋注音。
 3. 在輸入來源選單選「蛋注音」，開始打字。若沒有出現，重新登入，並在「系統設定 → 鍵盤 → 輸入方式」加入。
 

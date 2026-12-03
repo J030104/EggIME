@@ -1,0 +1,516 @@
+{
+  "macOS" : "26.6.2 (25G83)",
+  "directInput" : [
+    {
+      "success" : true,
+      "candidates" : [
+        "『",
+        "「",
+        "【",
+        "〖",
+        "〔",
+        "［",
+        "｛"
+      ],
+      "input" : "{",
+      "buffer" : "『"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "』",
+        "」",
+        "】",
+        "〗",
+        "〕",
+        "］",
+        "｝"
+      ],
+      "input" : "}",
+      "buffer" : "』"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "｜",
+        "＼"
+      ],
+      "input" : "|",
+      "buffer" : "｜"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "：",
+        "；"
+      ],
+      "input" : ":",
+      "buffer" : "："
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "“",
+        "”",
+        "\"",
+        "〃",
+        "々"
+      ],
+      "input" : "\"",
+      "buffer" : "“"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "『",
+        "「",
+        "【",
+        "〖",
+        "〔",
+        "［",
+        "｛"
+      ],
+      "input" : "『",
+      "buffer" : "『"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "』",
+        "」",
+        "】",
+        "〗",
+        "〕",
+        "］",
+        "｝"
+      ],
+      "input" : "』",
+      "buffer" : "』"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "｜",
+        "＼"
+      ],
+      "input" : "｜",
+      "buffer" : "｜"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "：",
+        "；"
+      ],
+      "input" : "：",
+      "buffer" : "："
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "“",
+        "”",
+        "\"",
+        "〃",
+        "々"
+      ],
+      "input" : "“",
+      "buffer" : "“"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "”",
+        "“",
+        "\"",
+        "〃",
+        "々"
+      ],
+      "input" : "”",
+      "buffer" : "”"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "「",
+        "『",
+        "【",
+        "〖",
+        "〔",
+        "［",
+        "｛"
+      ],
+      "input" : "「",
+      "buffer" : "「"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "【",
+        "「",
+        "『",
+        "〖"
+      ],
+      "input" : "【",
+      "buffer" : "【"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "｛",
+        "〔",
+        "［"
+      ],
+      "input" : "｛",
+      "buffer" : "｛"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "｝",
+        "〕",
+        "］"
+      ],
+      "input" : "｝",
+      "buffer" : "｝"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＼",
+        "｜"
+      ],
+      "input" : "＼",
+      "buffer" : "＼"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "〃",
+        "々",
+        "“",
+        "”",
+        "\""
+      ],
+      "input" : "〃",
+      "buffer" : "〃"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "々",
+        "〃",
+        "“",
+        "”",
+        "\""
+      ],
+      "input" : "々",
+      "buffer" : "々"
+    }
+  ],
+  "source" : "CoreChineseEngine CIMMecabraZhuyinEngine",
+  "consecutiveQuotes" : [
+    {
+      "step" : 1,
+      "buffer" : "“",
+      "candidates" : [
+        "“",
+        "”",
+        "\"",
+        "〃",
+        "々"
+      ]
+    },
+    {
+      "step" : 2,
+      "buffer" : "“”",
+      "candidates" : [
+        "”",
+        "“",
+        "\"",
+        "〃",
+        "々"
+      ]
+    },
+    {
+      "step" : 3,
+      "buffer" : "“”“",
+      "candidates" : [
+        "“",
+        "”",
+        "\"",
+        "〃",
+        "々"
+      ]
+    },
+    {
+      "step" : 4,
+      "buffer" : "“”“”",
+      "candidates" : [
+        "”",
+        "“",
+        "\"",
+        "〃",
+        "々"
+      ]
+    }
+  ],
+  "confirmedChoices" : [
+    {
+      "inputBuffer" : "『",
+      "choice" : "『",
+      "candidatesAfterConfirmation" : [
+        "『",
+        "「",
+        "【",
+        "〖",
+        "〔",
+        "［",
+        "｛"
+      ],
+      "input" : "{"
+    },
+    {
+      "inputBuffer" : "「",
+      "choice" : "「",
+      "candidatesAfterConfirmation" : [
+        "「",
+        "『",
+        "【",
+        "〖",
+        "〔",
+        "［",
+        "｛"
+      ],
+      "input" : "{"
+    },
+    {
+      "inputBuffer" : "【",
+      "choice" : "【",
+      "candidatesAfterConfirmation" : [
+        "【",
+        "「",
+        "『",
+        "〖"
+      ],
+      "input" : "{"
+    },
+    {
+      "inputBuffer" : "〖",
+      "choice" : "〖",
+      "candidatesAfterConfirmation" : [
+        "〖",
+        "「",
+        "『",
+        "【"
+      ],
+      "input" : "{"
+    },
+    {
+      "inputBuffer" : "〔",
+      "choice" : "〔",
+      "candidatesAfterConfirmation" : [
+        "〔",
+        "［",
+        "｛"
+      ],
+      "input" : "{"
+    },
+    {
+      "inputBuffer" : "［",
+      "choice" : "［",
+      "candidatesAfterConfirmation" : [
+        "［",
+        "〔",
+        "｛"
+      ],
+      "input" : "{"
+    },
+    {
+      "inputBuffer" : "｛",
+      "choice" : "｛",
+      "candidatesAfterConfirmation" : [
+        "｛",
+        "〔",
+        "［"
+      ],
+      "input" : "{"
+    },
+    {
+      "inputBuffer" : "』",
+      "choice" : "』",
+      "candidatesAfterConfirmation" : [
+        "』",
+        "」",
+        "】",
+        "〗",
+        "〕",
+        "］",
+        "｝"
+      ],
+      "input" : "}"
+    },
+    {
+      "inputBuffer" : "」",
+      "choice" : "」",
+      "candidatesAfterConfirmation" : [
+        "」",
+        "』",
+        "】",
+        "〗",
+        "〕",
+        "］",
+        "｝"
+      ],
+      "input" : "}"
+    },
+    {
+      "inputBuffer" : "】",
+      "choice" : "】",
+      "candidatesAfterConfirmation" : [
+        "】",
+        "」",
+        "』",
+        "〗"
+      ],
+      "input" : "}"
+    },
+    {
+      "inputBuffer" : "〗",
+      "choice" : "〗",
+      "candidatesAfterConfirmation" : [
+        "〗",
+        "」",
+        "』",
+        "】"
+      ],
+      "input" : "}"
+    },
+    {
+      "inputBuffer" : "〕",
+      "choice" : "〕",
+      "candidatesAfterConfirmation" : [
+        "〕",
+        "］",
+        "｝"
+      ],
+      "input" : "}"
+    },
+    {
+      "inputBuffer" : "］",
+      "choice" : "］",
+      "candidatesAfterConfirmation" : [
+        "］",
+        "〕",
+        "｝"
+      ],
+      "input" : "}"
+    },
+    {
+      "inputBuffer" : "｝",
+      "choice" : "｝",
+      "candidatesAfterConfirmation" : [
+        "｝",
+        "〕",
+        "］"
+      ],
+      "input" : "}"
+    },
+    {
+      "inputBuffer" : "｜",
+      "choice" : "｜",
+      "candidatesAfterConfirmation" : [
+        "｜",
+        "＼"
+      ],
+      "input" : "|"
+    },
+    {
+      "inputBuffer" : "＼",
+      "choice" : "＼",
+      "candidatesAfterConfirmation" : [
+        "＼",
+        "｜"
+      ],
+      "input" : "|"
+    },
+    {
+      "inputBuffer" : "：",
+      "choice" : "：",
+      "candidatesAfterConfirmation" : [
+        "：",
+        "；"
+      ],
+      "input" : ":"
+    },
+    {
+      "inputBuffer" : "；",
+      "choice" : "；",
+      "candidatesAfterConfirmation" : [
+        "；",
+        "："
+      ],
+      "input" : ":"
+    },
+    {
+      "inputBuffer" : "“",
+      "choice" : "“",
+      "candidatesAfterConfirmation" : [
+        "“",
+        "”",
+        "\"",
+        "〃",
+        "々"
+      ],
+      "input" : "\""
+    },
+    {
+      "inputBuffer" : "”",
+      "choice" : "”",
+      "candidatesAfterConfirmation" : [
+        "”",
+        "“",
+        "\"",
+        "〃",
+        "々"
+      ],
+      "input" : "\""
+    },
+    {
+      "inputBuffer" : "\"",
+      "choice" : "\"",
+      "candidatesAfterConfirmation" : [
+        "\"",
+        "“",
+        "”",
+        "〃",
+        "々"
+      ],
+      "input" : "\""
+    },
+    {
+      "inputBuffer" : "〃",
+      "choice" : "〃",
+      "candidatesAfterConfirmation" : [
+        "〃",
+        "々",
+        "“",
+        "”",
+        "\""
+      ],
+      "input" : "\""
+    },
+    {
+      "inputBuffer" : "々",
+      "choice" : "々",
+      "candidatesAfterConfirmation" : [
+        "々",
+        "〃",
+        "“",
+        "”",
+        "\""
+      ],
+      "input" : "\""
+    }
+  ]
+}

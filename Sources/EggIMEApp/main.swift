@@ -185,6 +185,32 @@ enum HeSelfCheck {
             _ = composer.handle(KeyStroke(.enter))
             phraseChecks["punctuation-" + expected] = output == expected
         }
+        // Drive actual NSEvent translation for the reported Shift keys.
+        for (key, code, initial, replacement) in [
+            ("{", UInt16(33), "『", "「"), ("}", 30, "』", "」"),
+            ("|", 42, "｜", "＼"), (":", 41, "：", "；"), ("\"", 39, "“", "”"),
+            ("!", 18, "！", "１"), ("@", 19, "＠", "２"), ("#", 20, "＃", "３"),
+            ("$", 21, "＄", "４"), ("%", 23, "％", "５"), ("^", 22, "＾", "６"),
+            ("&", 26, "＆", "７"), ("*", 28, "＊", "８"), ("(", 25, "（", "９"),
+            (")", 29, "）", "０"), ("_", 27, "＿", "——"), ("=", 24, "＝", "＋"), ("+", 24, "＋", "＝")
+        ] {
+            composer.cancel(); output = ""
+            for key in "su3cl3" { _ = composer.handle(KeyStroke(.text(String(key)))) }
+            let event = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: key == "=" ? [] : .shift,
+                timestamp: 0, windowNumber: 0, context: nil, characters: key,
+                charactersIgnoringModifiers: key, isARepeat: false, keyCode: code)
+            if let event, let stroke = HeKeyEventAdapter.stroke(from: event, settings: settings) {
+                _ = composer.handle(stroke)
+                let marked = composer.snapshot.text
+                _ = composer.handle(KeyStroke(.down))
+                let choices = composer.snapshot.candidates.map(\.text)
+                _ = composer.handle(KeyStroke(.text("2")))
+                _ = composer.handle(KeyStroke(.enter))
+                phraseChecks["macShiftSymbol-" + String(code) + "-" + key] = marked == "你好" + initial
+                    && choices.first == initial && choices.dropFirst().first == replacement
+                    && output == "你好" + replacement
+            } else { phraseChecks["macShiftSymbol-" + String(code) + "-" + key] = false }
+        }
         composer.cancel()
         for key in "u3ru/" {_=composer.handle(KeyStroke(.text(String(key))))}
         _=composer.handle(KeyStroke(.down))
@@ -254,7 +280,7 @@ if arguments.contains("--help") {
     print("蛋注音 EggIME\n  --preferences  開啟偏好設定\n  --demo         開啟獨立試打視窗\n  --status       查看蛋注音的系統輸入來源狀態\n  --register     註冊並啟用本 .app，不切換目前輸入來源\n  --self-check   不開視窗，檢查詞庫、模型檔與混合輸入（0 通過／1 未通過／2 無法測試）\n  --version      顯示版本")
     exit(0)
 }
-if arguments.contains("--version") { print(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.0"); exit(0) }
+if arguments.contains("--version") { print(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.2.0"); exit(0) }
 if arguments.contains("--self-check") { exit(HeSelfCheck.run()) }
 if arguments.contains("--editor-check") { exit(MainActor.assumeIsolated { HeSelfCheck.editor() }) }
 if arguments.contains("--preferences-check") { exit(MainActor.assumeIsolated { HeSelfCheck.preferences() }) }

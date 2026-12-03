@@ -1,0 +1,962 @@
+{
+  "source" : "CoreChineseEngine CIMMecabraZhuyinEngine",
+  "macOS" : "Version 26.6.2 (Build 25G83)",
+  "limitations" : [
+    "Direct non-phonetic engine input; not a physical TCIM UI keyboard replay.",
+    "Digit rows explicitly call addNonZhuyinInput and do not establish normal phonetic number-key routing.",
+    "Fresh default engine for each root input, no user input-source or preference changes."
+  ],
+  "macOSVersion" : {
+    "major" : 26,
+    "minor" : 6,
+    "patch" : 2
+  },
+  "digitsNonZhuyinInputOnly" : [
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "0",
+      "buffer" : "０"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "1",
+      "buffer" : "１"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "2",
+      "buffer" : "２"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "3",
+      "buffer" : "３"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "4",
+      "buffer" : "４"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "5",
+      "buffer" : "５"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "6",
+      "buffer" : "６"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "7",
+      "buffer" : "７"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "8",
+      "buffer" : "８"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+
+      ],
+      "input" : "9",
+      "buffer" : "９"
+    }
+  ],
+  "directInput" : [
+    {
+      "success" : true,
+      "candidates" : [
+        "！",
+        "１"
+      ],
+      "input" : "!",
+      "buffer" : "！"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＠",
+        "２"
+      ],
+      "input" : "@",
+      "buffer" : "＠"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＃",
+        "３"
+      ],
+      "input" : "#",
+      "buffer" : "＃"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＄",
+        "４"
+      ],
+      "input" : "$",
+      "buffer" : "＄"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "％",
+        "５"
+      ],
+      "input" : "%",
+      "buffer" : "％"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＾",
+        "６"
+      ],
+      "input" : "^",
+      "buffer" : "＾"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＆",
+        "７"
+      ],
+      "input" : "&",
+      "buffer" : "＆"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＊",
+        "８",
+        "×"
+      ],
+      "input" : "*",
+      "buffer" : "＊"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "（",
+        "９"
+      ],
+      "input" : "(",
+      "buffer" : "（"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "）",
+        "０"
+      ],
+      "input" : ")",
+      "buffer" : "）"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "－",
+        "＿",
+        "—",
+        "-",
+        "−"
+      ],
+      "input" : "-",
+      "buffer" : "－"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＿",
+        "——",
+        "－",
+        "-",
+        "−"
+      ],
+      "input" : "_",
+      "buffer" : "＿"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＝",
+        "＋",
+        "×",
+        "÷"
+      ],
+      "input" : "=",
+      "buffer" : "＝"
+    },
+    {
+      "success" : true,
+      "candidates" : [
+        "＋",
+        "＝",
+        "×",
+        "÷"
+      ],
+      "input" : "+",
+      "buffer" : "＋"
+    }
+  ],
+  "confirmedChoices" : [
+    {
+      "inputBuffer" : "！",
+      "choice" : "！",
+      "candidatesAfterConfirmation" : [
+        "！",
+        "１"
+      ],
+      "input" : "!",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "！",
+        "１"
+      ]
+    },
+    {
+      "inputBuffer" : "１",
+      "choice" : "１",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "!",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "＠",
+      "choice" : "＠",
+      "candidatesAfterConfirmation" : [
+        "＠",
+        "２"
+      ],
+      "input" : "@",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＠",
+        "２"
+      ]
+    },
+    {
+      "inputBuffer" : "２",
+      "choice" : "２",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "@",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "＃",
+      "choice" : "＃",
+      "candidatesAfterConfirmation" : [
+        "＃",
+        "３"
+      ],
+      "input" : "#",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＃",
+        "３"
+      ]
+    },
+    {
+      "inputBuffer" : "３",
+      "choice" : "３",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "#",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "＄",
+      "choice" : "＄",
+      "candidatesAfterConfirmation" : [
+        "＄",
+        "４"
+      ],
+      "input" : "$",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＄",
+        "４"
+      ]
+    },
+    {
+      "inputBuffer" : "４",
+      "choice" : "４",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "$",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "％",
+      "choice" : "％",
+      "candidatesAfterConfirmation" : [
+        "％",
+        "５"
+      ],
+      "input" : "%",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "％",
+        "５"
+      ]
+    },
+    {
+      "inputBuffer" : "５",
+      "choice" : "５",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "%",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "＾",
+      "choice" : "＾",
+      "candidatesAfterConfirmation" : [
+        "＾",
+        "６"
+      ],
+      "input" : "^",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＾",
+        "６"
+      ]
+    },
+    {
+      "inputBuffer" : "６",
+      "choice" : "６",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "^",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "＆",
+      "choice" : "＆",
+      "candidatesAfterConfirmation" : [
+        "＆",
+        "７"
+      ],
+      "input" : "&",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＆",
+        "７"
+      ]
+    },
+    {
+      "inputBuffer" : "７",
+      "choice" : "７",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "&",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "＊",
+      "choice" : "＊",
+      "candidatesAfterConfirmation" : [
+        "＊",
+        "８",
+        "×"
+      ],
+      "input" : "*",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＊",
+        "８",
+        "×"
+      ]
+    },
+    {
+      "inputBuffer" : "８",
+      "choice" : "８",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "*",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "×",
+      "choice" : "×",
+      "candidatesAfterConfirmation" : [
+        "×",
+        "＊"
+      ],
+      "input" : "*",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "×",
+        "＊"
+      ]
+    },
+    {
+      "inputBuffer" : "（",
+      "choice" : "（",
+      "candidatesAfterConfirmation" : [
+        "（",
+        "９"
+      ],
+      "input" : "(",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "（",
+        "９"
+      ]
+    },
+    {
+      "inputBuffer" : "９",
+      "choice" : "９",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "(",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "）",
+      "choice" : "）",
+      "candidatesAfterConfirmation" : [
+        "）",
+        "０"
+      ],
+      "input" : ")",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "）",
+        "０"
+      ]
+    },
+    {
+      "inputBuffer" : "０",
+      "choice" : "０",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : ")",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+
+      ]
+    },
+    {
+      "inputBuffer" : "－",
+      "choice" : "－",
+      "candidatesAfterConfirmation" : [
+        "－",
+        "＿",
+        "—",
+        "-",
+        "−"
+      ],
+      "input" : "-",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "－",
+        "＿",
+        "—",
+        "-",
+        "−"
+      ]
+    },
+    {
+      "inputBuffer" : "＿",
+      "choice" : "＿",
+      "candidatesAfterConfirmation" : [
+        "＿",
+        "——",
+        "－",
+        "-",
+        "−"
+      ],
+      "input" : "-",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＿",
+        "——",
+        "－",
+        "-",
+        "−"
+      ]
+    },
+    {
+      "inputBuffer" : "—",
+      "choice" : "—",
+      "candidatesAfterConfirmation" : [
+        "—",
+        "＿",
+        "－",
+        "-",
+        "−"
+      ],
+      "input" : "-",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "—",
+        "＿",
+        "－",
+        "-",
+        "−"
+      ]
+    },
+    {
+      "inputBuffer" : "-",
+      "choice" : "-",
+      "candidatesAfterConfirmation" : [
+        "-",
+        "＿",
+        "—",
+        "－",
+        "−"
+      ],
+      "input" : "-",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "-",
+        "＿",
+        "—",
+        "－",
+        "−"
+      ]
+    },
+    {
+      "inputBuffer" : "−",
+      "choice" : "−",
+      "candidatesAfterConfirmation" : [
+        "−",
+        "＿",
+        "—",
+        "－",
+        "-"
+      ],
+      "input" : "-",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "−",
+        "＿",
+        "—",
+        "－",
+        "-"
+      ]
+    },
+    {
+      "inputBuffer" : "＿",
+      "choice" : "＿",
+      "candidatesAfterConfirmation" : [
+        "＿",
+        "——",
+        "－",
+        "-",
+        "−"
+      ],
+      "input" : "_",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＿",
+        "——",
+        "－",
+        "-",
+        "−"
+      ]
+    },
+    {
+      "inputBuffer" : "——",
+      "choice" : "——",
+      "candidatesAfterConfirmation" : [
+
+      ],
+      "input" : "_",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 2
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "—",
+        "＿",
+        "－",
+        "-",
+        "−"
+      ]
+    },
+    {
+      "inputBuffer" : "－",
+      "choice" : "－",
+      "candidatesAfterConfirmation" : [
+        "－",
+        "＿",
+        "—",
+        "-",
+        "−"
+      ],
+      "input" : "_",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "－",
+        "＿",
+        "—",
+        "-",
+        "−"
+      ]
+    },
+    {
+      "inputBuffer" : "-",
+      "choice" : "-",
+      "candidatesAfterConfirmation" : [
+        "-",
+        "＿",
+        "—",
+        "－",
+        "−"
+      ],
+      "input" : "_",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "-",
+        "＿",
+        "—",
+        "－",
+        "−"
+      ]
+    },
+    {
+      "inputBuffer" : "−",
+      "choice" : "−",
+      "candidatesAfterConfirmation" : [
+        "−",
+        "＿",
+        "—",
+        "－",
+        "-"
+      ],
+      "input" : "_",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "−",
+        "＿",
+        "—",
+        "－",
+        "-"
+      ]
+    },
+    {
+      "inputBuffer" : "＝",
+      "choice" : "＝",
+      "candidatesAfterConfirmation" : [
+        "＝",
+        "＋",
+        "×",
+        "÷"
+      ],
+      "input" : "=",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＝",
+        "＋",
+        "×",
+        "÷"
+      ]
+    },
+    {
+      "inputBuffer" : "＋",
+      "choice" : "＋",
+      "candidatesAfterConfirmation" : [
+        "＋",
+        "＝",
+        "×",
+        "÷"
+      ],
+      "input" : "=",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＋",
+        "＝",
+        "×",
+        "÷"
+      ]
+    },
+    {
+      "inputBuffer" : "×",
+      "choice" : "×",
+      "candidatesAfterConfirmation" : [
+        "×",
+        "＊"
+      ],
+      "input" : "=",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "×",
+        "＊"
+      ]
+    },
+    {
+      "inputBuffer" : "÷",
+      "choice" : "÷",
+      "candidatesAfterConfirmation" : [
+        "÷",
+        "\/",
+        "／",
+        "？"
+      ],
+      "input" : "=",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "÷",
+        "\/",
+        "／",
+        "？"
+      ]
+    },
+    {
+      "inputBuffer" : "＋",
+      "choice" : "＋",
+      "candidatesAfterConfirmation" : [
+        "＋",
+        "＝",
+        "×",
+        "÷"
+      ],
+      "input" : "+",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＋",
+        "＝",
+        "×",
+        "÷"
+      ]
+    },
+    {
+      "inputBuffer" : "＝",
+      "choice" : "＝",
+      "candidatesAfterConfirmation" : [
+        "＝",
+        "＋",
+        "×",
+        "÷"
+      ],
+      "input" : "+",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "＝",
+        "＋",
+        "×",
+        "÷"
+      ]
+    },
+    {
+      "inputBuffer" : "×",
+      "choice" : "×",
+      "candidatesAfterConfirmation" : [
+        "×",
+        "＊"
+      ],
+      "input" : "+",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "×",
+        "＊"
+      ]
+    },
+    {
+      "inputBuffer" : "÷",
+      "choice" : "÷",
+      "candidatesAfterConfirmation" : [
+        "÷",
+        "\/",
+        "／",
+        "？"
+      ],
+      "input" : "+",
+      "queriedRange" : {
+        "location" : 0,
+        "length" : 1
+      },
+      "candidatesAtLastCharacterAfterConfirmation" : [
+        "÷",
+        "\/",
+        "／",
+        "？"
+      ]
+    }
+  ]
+}

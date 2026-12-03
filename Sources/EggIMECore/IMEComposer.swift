@@ -8,7 +8,7 @@ public final class IMEComposer {
         var pinned:[Int:String]=[:]
     }
     private enum CandidateMode {case none,chinese,english,symbols,punctuation,questionPreview,snippets,continuation}
-    private enum PunctuationTarget {case leftSegment,raw}
+    private enum PunctuationTarget {case leftSegment,leftSegmentSuffix,raw}
     private var punctuationTarget:PunctuationTarget?
     public var settings:IMESettings {didSet {
         if oldValue.meowSensitivity != settings.meowSensitivity {guardState=MeowBouncer(sensitivity:settings.meowSensitivity)}
@@ -450,6 +450,14 @@ public final class IMEComposer {
     /// Derive delimiter width from text before the actual caret, including the
     /// bounded host prefix. No hidden stack survives edits/cancel/navigation.
     private func matchingVisibleClosingPunctuation(for key:String)->String? {
+        if key == "\"" {
+            var open = false
+            for char in visibleTextBeforeCaret {
+                if char == "“" { open = true }
+                else if char == "”" || char.isNewline { open = false }
+            }
+            return open ? "”" : nil
+        }
         let closingFamilies:[String:Int]=[")":0,"]":1,"}":2,">":3]
         guard let wanted=closingFamilies[key] else {return nil}
         let opening:[Character:(Int,String)]=[
@@ -524,7 +532,7 @@ public final class IMEComposer {
                     _ = showPunctuationCandidates(previewQuestion: true)
                     return
                 }
-                if !settings.holdFinishedSentences && ["。","！","？"].contains(output) {commit()} else {finishIfImmediate()}
+                if !settings.holdFinishedSentences && ["。","？"].contains(output) {commit()} else {finishIfImmediate()}
                 return
             }
         }
@@ -845,7 +853,18 @@ public final class IMEComposer {
         if !raw.isEmpty {return true}
         if !engine.state.readings.isEmpty && engine.state.cursor>0 {engine.moveCursor(to:engine.state.cursor-1);return true}
         guard !left.isEmpty else {return hasComposition}
-        parkActive(intoRight:true);thaw(left.removeLast(),atEnd:true)
+        parkActive(intoRight:true)
+        var segment=left.removeLast()
+        if segment.readings.isEmpty,segment.piece.kind == .literal {
+            // Confirmed symbols must remain literal when the caret crosses
+            // them; thawing '-' would reinterpret the chosen glyph as ㄦ.
+            let prefix=String(segment.piece.text.dropLast())
+            var crossed=segment;crossed.piece.text=String(segment.piece.text.suffix(1))
+            right.insert(crossed,at:0)
+            if !prefix.isEmpty {segment.piece.text=prefix;left.append(segment)}
+            return true
+        }
+        thaw(segment,atEnd:true)
         if !raw.isEmpty {rawCursor=max(0,rawCursor-1)} else {engine.moveCursor(to:max(0,engine.state.cursor-1))}
         return true
     }
@@ -855,7 +874,16 @@ public final class IMEComposer {
         if !raw.isEmpty {return true}
         if !engine.state.readings.isEmpty && engine.state.cursor<engine.state.readings.count {engine.moveCursor(to:engine.state.cursor+1);return true}
         guard !right.isEmpty else {return hasComposition}
-        parkActive(intoRight:false);thaw(right.removeFirst(),atEnd:false)
+        parkActive(intoRight:false)
+        var segment=right.removeFirst()
+        if segment.readings.isEmpty,segment.piece.kind == .literal {
+            let suffix=String(segment.piece.text.dropFirst())
+            var crossed=segment;crossed.piece.text=String(segment.piece.text.prefix(1))
+            left.append(crossed)
+            if !suffix.isEmpty {segment.piece.text=suffix;right.insert(segment,at:0)}
+            return true
+        }
+        thaw(segment,atEnd:false)
         if !raw.isEmpty {rawCursor=min(raw.count,1)} else {engine.moveCursor(to:min(engine.state.readings.count,1))}
         return true
     }
@@ -917,22 +945,31 @@ public final class IMEComposer {
     private func showPunctuationCandidates(previewQuestion: Bool = false)->Bool {
         guard engine.state.readings.isEmpty else {return false}
         let otherPunctuation=["，","。","、","；","：","？","！","…","—",",",".",";",":","?","!"]
+        let supported = Set(otherPunctuation).union(Self.macSymbolCandidates.keys)
         let current:String
         if raw.isEmpty,let last=left.last,last.piece.kind == .literal,
-           otherPunctuation.contains(last.piece.text) {
+           supported.contains(last.piece.text) {
             punctuationTarget = .leftSegment
             current=last.piece.text
-        } else if rawCursor==raw.count,otherPunctuation.contains(raw) {
+        } else if raw.isEmpty,let last=left.last,last.piece.kind == .literal,
+                  last.piece.text.count > 1,let suffix=last.piece.text.last,
+                  supported.contains(String(suffix)) {
+            punctuationTarget = .leftSegmentSuffix
+            current=String(suffix)
+        } else if rawCursor==raw.count,raw != "-",supported.contains(raw) {
             punctuationTarget = .raw
             current=raw
         } else {return false}
         // Candidate surfaces and order from macOS 26.6.2 Traditional Zhuyin.
         let alternatives: [String]
-        switch current {
-        case "?", "？": alternatives = [current, current == "?" ? "？" : "?"]
-        case "，": alternatives = ["，", "、", "　", "《", "〈", "＜"]
-        case "。": alternatives = ["。", "⋯⋯", "　", "・", "·", "．", "》", "〉", "＞"]
-        default: alternatives = otherPunctuation
+        if let symbols = Self.macSymbolCandidates[current] { alternatives = symbols }
+        else {
+            switch current {
+            case "?", "？": alternatives = [current, current == "?" ? "？" : "?"]
+            case "，": alternatives = ["，", "、", "　", "《", "〈", "＜"]
+            case "。": alternatives = ["。", "⋯⋯", "　", "・", "·", "．", "》", "〉", "＞"]
+            default: alternatives = otherPunctuation
+            }
         }
         items=alternatives.enumerated().map{CandidateItem(id:$0.offset,text:$0.element,annotation:$0.element == "　" ? "全形空格" : "標點")}
         candidateMode = previewQuestion ? .questionPreview : .punctuation
@@ -1017,6 +1054,8 @@ public final class IMEComposer {
             switch punctuation {
             case .leftSegment:
                 if !left.isEmpty {left[left.count-1].piece.text=item.text}
+            case .leftSegmentSuffix:
+                if !left.isEmpty {left[left.count-1].piece.text = String(left[left.count-1].piece.text.dropLast()) + item.text}
             case .raw:
                 raw="";rawCursor=0;englishIntentLatched=false
                 left.append(Segment(piece:TextPiece(item.text,kind:.literal)))
@@ -1055,10 +1094,74 @@ public final class IMEComposer {
         guard candidate>=0 else {return}
         _=engine.selectCandidate(at:candidate,pinned:false);notify()
     }
+    /// Observed from macOS 26.6.2 Traditional Zhuyin; the current symbol
+    /// determines both candidate order and family after a replacement.
+    /// Verification/mac-symbol-fixtures.json records the native-engine results.
+    private static let macSymbolCandidates: [String: [String]] = [
+        "『": ["『", "「", "【", "〖", "〔", "［", "｛"],
+        "「": ["「", "『", "【", "〖", "〔", "［", "｛"],
+        "【": ["【", "「", "『", "〖"],
+        "〖": ["〖", "「", "『", "【"],
+        "〔": ["〔", "［", "｛"],
+        "［": ["［", "〔", "｛"],
+        "｛": ["｛", "〔", "［"],
+        "』": ["』", "」", "】", "〗", "〕", "］", "｝"],
+        "」": ["」", "』", "】", "〗", "〕", "］", "｝"],
+        "】": ["】", "」", "』", "〗"],
+        "〗": ["〗", "」", "』", "】"],
+        "〕": ["〕", "］", "｝"],
+        "］": ["］", "〕", "｝"],
+        "｝": ["｝", "〕", "］"],
+        "｜": ["｜", "＼"],
+        "＼": ["＼", "｜"],
+        "：": ["：", "；"],
+        "；": ["；", "："],
+        "“": ["“", "”", "\"", "〃", "々"],
+        "”": ["”", "“", "\"", "〃", "々"],
+        "\"": ["\"", "“", "”", "〃", "々"],
+        "〃": ["〃", "々", "“", "”", "\""],
+        "々": ["々", "〃", "“", "”", "\""],
+        "！": ["！", "１"],
+        "＠": ["＠", "２"],
+        "＃": ["＃", "３"],
+        "＄": ["＄", "４"],
+        "％": ["％", "５"],
+        "＾": ["＾", "６"],
+        "＆": ["＆", "７"],
+        "＊": ["＊", "８", "×"],
+        "×": ["×", "＊"],
+        "（": ["（", "９"],
+        "）": ["）", "０"],
+        "－": ["－", "＿", "—", "-", "−"],
+        "＿": ["＿", "——", "－", "-", "−"],
+        "—": ["—", "＿", "－", "-", "−"],
+        "-": ["-", "＿", "—", "－", "−"],
+        "−": ["−", "＿", "—", "－", "-"],
+        "＝": ["＝", "＋", "×", "÷"],
+        "＋": ["＋", "＝", "×", "÷"],
+        "÷": ["÷", "/", "／", "？"],
+        "{": ["『", "「", "【", "〖", "〔", "［", "｛"],
+        "}": ["』", "」", "】", "〗", "〕", "］", "｝"],
+        "|": ["｜", "＼"],
+        ":": ["：", "；"],
+        "!": ["！", "１"],
+        "@": ["＠", "２"],
+        "#": ["＃", "３"],
+        "$": ["＄", "４"],
+        "%": ["％", "５"],
+        "^": ["＾", "６"],
+        "&": ["＆", "７"],
+        "*": ["＊", "８", "×"],
+        "(": ["（", "９"],
+        ")": ["）", "０"],
+        "_": ["＿", "——", "－", "-", "−"],
+        "=": ["＝", "＋", "×", "÷"],
+        "+": ["＋", "＝", "×", "÷"],
+    ]
     private static let fullPunctuation:[String:String] = [
         ",":"，",".":"。","?":"？","!":"！",":":"：",";":"；","[":"「","]":"」",
         "{":"『","}":"』","(":"（",")":"）","<":"〈",">":"〉",
-        "'":"、","\"":"\"","\\":"、","|":"｜","_":"—","=":"＝","+":"＋",
-        "@":"＠","#":"＃","$":"＄","%":"％","^":"︿","&":"＆","*":"＊"
+        "'":"、","\"":"“","\\":"、","|":"｜","_":"＿","=":"＝","+":"＋",
+        "@":"＠","#":"＃","$":"＄","%":"％","^":"＾","&":"＆","*":"＊"
     ]
 }
