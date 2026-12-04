@@ -6,7 +6,16 @@
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-解壓縮，按兩下 `install.command`。安裝位置是 `~/Library/Input Methods/EggIME.app`。更新前，先切換到其他輸入法並結束蛋注音；安裝程式會備份舊版。
+完整解壓縮，保留同層的 `EggIME.app` 與 `install.command`，再按兩下 `install.command`。安裝包直接使用預先建置的 App，不需要 `build-app.sh` 或 Xcode，也不需要 `sudo`。安裝位置是 `~/Library/Input Methods/EggIME.app`。更新前，先切換到其他輸入法並結束蛋注音；安裝程式會備份舊版。
+
+也可在解壓後的資料夾使用終端機：
+
+```sh
+bash ./install.command --check
+bash ./install.command
+```
+
+`--check` 只核對來源、版本與簽章，不安裝、不註冊，也不要求先關閉輸入法。正式安裝才需要切換至英文並結束蛋注音。若使用 `sudo`，安裝程式會拒絕執行，以免裝到錯誤的使用者目錄。
 
 目前採本機 ad-hoc 簽章，沒有 Apple Developer ID 簽章或 Apple 公證。若 macOS 阻擋開啟，請確認下載自本儲存庫且校驗相符，再依系統提示或「系統設定 → 隱私權與安全性」處理。無須關閉 Gatekeeper 或 SIP。
 

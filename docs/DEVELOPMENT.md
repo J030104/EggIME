@@ -35,3 +35,22 @@ codesign --verify --deep --strict Build/EggIME.app
 | `LICENSES` | 詞庫、模型及執行環境的原始授權與來源 |
 
 v1.2.0（build 2026120301）依 macOS 注音修正括號、直線、冒號、雙引號與數字列符號的候選順序、替換及中文引號配對。簽章與編譯器差異可能使自行建置的二進位雜湊不同。
+
+## 安裝包驗收
+
+`Scripts/install.sh` 會優先使用同層 `EggIME.app`；作為 `install.command` 發行時，不會編譯。只有在開發目錄執行 `Scripts/install.sh` 才會建置 `Build/EggIME.app`。
+
+```sh
+python3 Tools/verification/test-installer.py Scripts/install.sh
+```
+
+測試在獨立暫存資料夾使用簽章的微型 App，涵蓋預先建置安裝、唯讀檢查、錯誤成品、備份及失敗還原。`EGGIME_INSTALL_STAGING_ROOT` 只建立隔離安裝副本，不會執行 `--register`；正式 Library 路徑與符號連結目的地均拒絕。現用程序拒絕測試另有 mkdir 阻擋器，避免回歸時寫入正式安裝。
+
+發行前將腳本複製為 `install.command`，並在只有 App 與安裝腳本的完整解壓目錄執行：
+
+```sh
+bash ./install.command --check
+EGGIME_INSTALL_STAGING_ROOT="$(mktemp -d /private/tmp/eggime-install-check.XXXXXX)" bash ./install.command
+```
+
+這項隔離驗收會實際複製與驗簽，但不註冊或切換系統輸入來源。完成後仍須核對 ZIP、解壓成品、版本、簽章與遠端資產。
