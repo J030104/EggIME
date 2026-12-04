@@ -60,13 +60,15 @@ private func symbolOracle() throws -> MacSymbolOracle {
                     let current = composer.snapshot.text
                     if prefix == "su3cl3", !halfWidth { #expect(current == before + fixture.buffer) }
                     composer.handle(KeyStroke(.down))
-                    // ASCII symbols retain their literal width in English; ↓
-                    // explicitly requests the corresponding native symbol family.
+                    // The current width leads; native alternatives retain their
+                    // relative order before the extra width choices.
                     let choices = fixture.input == "\"" && !current.hasSuffix("“")
                         ? ["\"", "“", "”", "〃", "々"] : fixture.candidates
-                    #expect(composer.snapshot.candidates.map(\.text) == choices)
+                    #expect(composer.snapshot.candidates.map(\.text).filter { choices.contains($0) } == choices)
+                    #expect(composer.snapshot.candidates.first?.text == String(current.suffix(1)))
                     let chosen = choices[index]
-                    composer.handle(KeyStroke(.text(String(index + 1))))
+                    let candidate = try #require(composer.snapshot.candidates.first { $0.text == chosen })
+                    composer.chooseCandidate(id: candidate.id)
                     #expect(composer.snapshot.text == before + chosen, "\(fixture.input) choice \(expected), prefix=\(prefix), half=\(halfWidth)")
                     composer.handle(KeyStroke(.enter))
                     #expect(output == before + chosen)
@@ -88,7 +90,7 @@ private func symbolOracle() throws -> MacSymbolOracle {
         composer.chooseCandidate(id: choice.id)
         #expect(composer.snapshot.text == "你好" + fixture.inputBuffer)
         composer.handle(KeyStroke(.down))
-        #expect(composer.snapshot.candidates.map(\.text) == fixture.candidatesAfterConfirmation)
+        #expect(composer.snapshot.candidates.map(\.text).filter { fixture.candidatesAfterConfirmation.contains($0) } == fixture.candidatesAfterConfirmation)
     }
 }
 
@@ -130,7 +132,7 @@ private func symbolOracle() throws -> MacSymbolOracle {
         for _ in 0..<3 { composer.handle(KeyStroke(.left)) }
         composer.handle(KeyStroke(.right))
         composer.handle(KeyStroke(.down))
-        #expect(composer.snapshot.candidates.map(\.text) == fixture.candidates)
+        #expect(composer.snapshot.candidates.map(\.text).filter { fixture.candidates.contains($0) } == fixture.candidates)
         let last = try #require(composer.snapshot.candidates.last)
         composer.chooseCandidate(id: last.id)
         #expect(composer.snapshot.text == "你好" + last.text + "你好")
@@ -206,7 +208,7 @@ private func numberSymbolOracle() throws -> MacSymbolOracle {
             symbolType("su3cl3" + fixture.input, composer)
             #expect(composer.snapshot.text == "你好" + fixture.buffer, "\(fixture.input) default")
             composer.handle(KeyStroke(.down))
-            #expect(composer.snapshot.candidates.map(\.text) == fixture.candidates, "\(fixture.input)")
+            #expect(composer.snapshot.candidates.map(\.text).filter { fixture.candidates.contains($0) } == fixture.candidates, "\(fixture.input)")
             composer.handle(KeyStroke(.text(String(index + 1))))
             #expect(composer.snapshot.text == "你好" + chosen)
             composer.handle(KeyStroke(.enter))
@@ -233,7 +235,7 @@ private func numberSymbolOracle() throws -> MacSymbolOracle {
         composer.handle(KeyStroke(.down))
         // Two em dashes remain one typed segment; ↓ targets the last glyph.
         let expected = fixture.choice == "——" ? ["—", "＿", "－", "-", "−"] : fixture.candidatesAfterConfirmation
-        #expect(composer.snapshot.candidates.map(\.text) == expected, "\(fixture.choice)")
+        #expect(composer.snapshot.candidates.map(\.text).filter { expected.contains($0) } == expected, "\(fixture.choice)")
         if fixture.choice == "——" {
             composer.handle(KeyStroke(.text("2")))
             #expect(composer.snapshot.text == "你好—＿")
@@ -273,7 +275,7 @@ private func numberSymbolOracle() throws -> MacSymbolOracle {
         #expect(composer.snapshot.text == "你好" + chosen)
         composer.handle(KeyStroke(.down))
         let expected = chosen == "——" ? ["—", "＿", "－", "-", "−"] : ["-", "＿", "—", "－", "−"]
-        #expect(composer.snapshot.candidates.map(\.text) == expected)
+        #expect(composer.snapshot.candidates.map(\.text).filter { expected.contains($0) } == expected)
         let replacement = try #require(composer.snapshot.candidates.first { $0.text == "＿" })
         composer.chooseCandidate(id: replacement.id)
         #expect(composer.snapshot.text == (chosen == "——" ? "你好—＿" : "你好＿"))

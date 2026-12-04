@@ -4,7 +4,7 @@
   <p><strong>中文、English，一句話順順打。</strong></p>
   <p>熟悉的大千注音 · 中英混輸 · Tab 英文補全</p>
   <p>
-    <a href="https://github.com/J030104/EggIME/releases/latest"><img src="https://img.shields.io/badge/下載-v1.2.1-F7CA40?style=for-the-badge&labelColor=29251C" alt="下載 v1.2.1"></a>
+    <a href="https://github.com/J030104/EggIME/releases/latest"><img src="https://img.shields.io/badge/下載-v1.2.2-F7CA40?style=for-the-badge&labelColor=29251C" alt="下載 v1.2.2"></a>
     <a href="#快速開始"><img src="https://img.shields.io/badge/macOS-Apple_silicon-29251C?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple silicon"></a>
   </p>
   <p><a href="#看它怎麼打">看實際操作</a> · <a href="#快速開始">安裝</a> · <a href="docs/DEVELOPMENT.md">原始碼與建置</a></p>
@@ -32,13 +32,15 @@
 | :--- | :--- | :--- |
 | 用注音寫中文，接著寫英文，同一句不用切換輸入法。 | 輸入 `proj`，按 <kbd>Tab</kbd> 接受 `project`。 | 按 <kbd>↓</kbd> 展開候選，用 <kbd>↑</kbd>／<kbd>↓</kbd> 移動、<kbd>Enter</kbd> 確認，也能直接按數字選字。 |
 
+符號按 <kbd>↓</kbd> 時，目前字形排在第一個，全形與半形都能選擇；`on` 加空格也會保留英文。
+
 整句送出前可以移動游標、退格修改；寫好了，按 <kbd>Enter</kbd>。偏好設定還能調整自動空格、候選樣式與個人詞彙。本機 AI 在你的 Mac 上協助同音字排序。
 
 ## 快速開始
 
 **Apple silicon（M 系列）· macOS 26 以上**
 
-1. [下載最新版本](https://github.com/J030104/EggIME/releases/latest)的 `EggIME-1.2.1-macOS-arm64.zip`，解壓縮。
+1. [下載最新版本](https://github.com/J030104/EggIME/releases/latest)的 `EggIME-1.2.2-macOS-arm64.zip`，解壓縮。
 2. 按兩下 `install.command`。更新前，先切換到其他輸入法並關閉蛋注音。
 3. 在輸入來源選單選「蛋注音」，開始打字。若沒有出現，重新登入，並在「系統設定 → 鍵盤 → 輸入方式」加入。
 

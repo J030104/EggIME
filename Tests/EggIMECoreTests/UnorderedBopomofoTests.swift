@@ -39,6 +39,10 @@ private func sampledPermutations(_ keys:String)->[String] {
     for (expected,keys,reading,firstTone) in fixtures {
         for permutation in sampledPermutations(keys) {
             composer.cancel();output=""
+            // ur is also a dictionary-known English word. Smart mode now
+            // preserves untoned reordered English (as with on + Space);
+            // explicit phonetic mode must still accept this permutation.
+            composer.settings.smartModeEnabled = permutation != "ur"
             unorderedType(permutation,on:composer)
             if firstTone {unorderedType(" ",on:composer)}
             // Down is an ordinary user completion/selection action, never a

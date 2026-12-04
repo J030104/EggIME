@@ -569,7 +569,12 @@ public final class IMEComposer {
         // Explicit phonetic completion also accepts a unique-category reordered
         // syllable. It precedes broad English/digit guesses; uppercase, English
         // mode and repeated-category numeric runs still have literal exits.
+        // An untoned complete English word such as on must not become ㄙㄟ
+        // at Space. An explicit tone still confirms reordered phonetic input,
+        // even if an earlier prefix happened to match an English word.
         if settings.bopomofoPriority,buffer.allKeysMapped,buffer.hasUniqueCategories,
+           (!settings.smartModeEnabled || plainMode || buffer.hasExplicitTone ||
+            !english.isExactWord(buffer.rawText,includeEngineering:settings.engineeringWords)),
            !buffer.firstASCIILetterIsUppercase,buffer.slots.isPlausiblePrefix,
            allowFirstTone || buffer.hasExplicitTone,engine.canRead(buffer.slots.reading) {
             return acceptReading(buffer.slots.reading,sourceKeys:buffer.rawText)
@@ -944,38 +949,70 @@ public final class IMEComposer {
     /// the caret. Never reinterpret punctuation inside an English/numeric run.
     private func showPunctuationCandidates(previewQuestion: Bool = false)->Bool {
         guard engine.state.readings.isEmpty else {return false}
-        let otherPunctuation=["，","。","、","；","：","？","！","…","—",",",".",";",":","?","!"]
-        let supported = Set(otherPunctuation).union(Self.macSymbolCandidates.keys)
         let current:String
         if raw.isEmpty,let last=left.last,last.piece.kind == .literal,
-           supported.contains(last.piece.text) {
+           Self.punctuationAlternatives(for:last.piece.text) != nil {
             punctuationTarget = .leftSegment
             current=last.piece.text
         } else if raw.isEmpty,let last=left.last,last.piece.kind == .literal,
                   last.piece.text.count > 1,let suffix=last.piece.text.last,
-                  supported.contains(String(suffix)) {
+                  Self.punctuationAlternatives(for:String(suffix)) != nil {
             punctuationTarget = .leftSegmentSuffix
             current=String(suffix)
-        } else if rawCursor==raw.count,raw != "-",supported.contains(raw) {
+        } else if rawCursor==raw.count,raw != "-",rawDisplay==raw,Self.punctuationAlternatives(for:raw) != nil {
             punctuationTarget = .raw
             current=raw
         } else {return false}
-        // Candidate surfaces and order from macOS 26.6.2 Traditional Zhuyin.
-        let alternatives: [String]
-        if let symbols = Self.macSymbolCandidates[current] { alternatives = symbols }
-        else {
-            switch current {
-            case "?", "？": alternatives = [current, current == "?" ? "？" : "?"]
-            case "，": alternatives = ["，", "、", "　", "《", "〈", "＜"]
-            case "。": alternatives = ["。", "⋯⋯", "　", "・", "·", "．", "》", "〉", "＞"]
-            default: alternatives = otherPunctuation
-            }
-        }
+        let alternatives=Self.punctuationAlternatives(for:current)!
         items=alternatives.enumerated().map{CandidateItem(id:$0.offset,text:$0.element,annotation:$0.element == "　" ? "全形空格" : "標點")}
         candidateMode = previewQuestion ? .questionPreview : .punctuation
-        selected=alternatives.firstIndex(of:current) ?? 0
+        selected=0
         expanded=false
         return true
+    }
+    /// Retain the native family's relative order, with the visible symbol
+    /// first and width alternatives available in every language context.
+    private static func punctuationAlternatives(for current:String)->[String]? {
+        guard current.count == 1 else {return nil}
+        let other=["，","。","、","；","：","？","！","…","—",",",".",";",":","?","!"]
+        let key=fullPunctuation[current] ?? current
+        let native:[String]
+        if let family=macSymbolCandidates[current] ?? macSymbolCandidates[key] {native=family}
+        else {
+            switch key {
+            case "?", "？": return [current, current == "?" ? "？" : "?"]
+            case "，": native=["，","、","　","《","〈","＜"]
+            case "。": native=["。","⋯⋯","　","・","·","．","》","〉","＞"]
+            default:
+                if other.contains(current) {native=other}
+                else if fullPunctuation[current] != nil {native=[key]}
+                else if let width=punctuationWidthAlternatives(current).first {
+                    native=macSymbolCandidates[width] ?? [width]
+                } else {return nil}
+            }
+        }
+        var result:[String]=[]
+        for symbol in [current]+native+([current]+native).flatMap(punctuationWidthAlternatives) {
+            if !result.contains(symbol) {result.append(symbol)}
+        }
+        return result
+    }
+    private static func punctuationWidthAlternatives(_ symbol:String)->[String] {
+        guard symbol.unicodeScalars.count == 1,let scalar=symbol.unicodeScalars.first else {return []}
+        var result:[String]=[]
+        // Only punctuation/symbol widths; native Shift-family digit choices
+        // must not introduce ordinary numeric runs into this replacement menu.
+        if !CharacterSet.alphanumerics.contains(scalar) {
+            if (0x21...0x7E).contains(scalar.value) {result.append(String(UnicodeScalar(scalar.value+0xFEE0)!))}
+            else if (0xFF01...0xFF5E).contains(scalar.value) {result.append(String(UnicodeScalar(scalar.value-0xFEE0)!))}
+        }
+        // Chinese key equivalents (for example 『 / {) are separate from
+        // Unicode width pairs (｛ / {), and both remain selectable.
+        result += fullPunctuation.keys.sorted().filter {fullPunctuation[$0] == symbol}
+        if symbol == "”" {result.append("\"")}
+        if symbol == "　" {result.append(" ")}
+        if symbol == " " {result.append("　")}
+        return result
     }
     private func showSymbols() {
         items=["，","。","、","；","：","？","！","「","」","（","）","《","》","〈","〉","【","】","…","—","℃","㎞","㎡","±","×","÷","←","→","↑","↓","☆","★"].enumerated().map{CandidateItem(id:$0.offset,text:$0.element)}

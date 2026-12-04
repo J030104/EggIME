@@ -102,7 +102,7 @@ private func regressionType(_ text: String, _ composer: IMEComposer) {
         #expect(composer.handle(KeyStroke(.down)))
         let isComma = before.hasSuffix("，")
         let alternatives = isComma ? ["，", "、", "　", "《", "〈", "＜"] : ["。", "⋯⋯", "　", "・", "·", "．", "》", "〉", "＞"]
-        #expect(composer.snapshot.candidates.map(\.text) == alternatives)
+        #expect(composer.snapshot.candidates.map(\.text).filter { alternatives.contains($0) } == alternatives)
         let replacement = alternatives[1]
         let candidate = try #require(composer.snapshot.candidates.first { $0.text == replacement })
         composer.chooseCandidate(id: candidate.id)

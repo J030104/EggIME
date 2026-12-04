@@ -157,7 +157,7 @@ enum HeSelfCheck {
             _=composer.handle(KeyStroke(.enter))
             phraseChecks[expected]=output == expected
         }
-        for (keys, expected) in [("it's", "it's"), ("a ", "a "), ("in a something", "in a something"), ("hello.", "hello."), ("hi,", "hi,"), (", next", ", next"), ("hi, next", "hi, next"), ("it's?", "it's?"), ("su3cl3!", "你好！")] {
+        for (keys, expected) in [("on ", "on "), ("on the table", "on the table"), ("turn on ", "turn on "), ("it's", "it's"), ("a ", "a "), ("in a something", "in a something"), ("hello.", "hello."), ("hi,", "hi,"), (", next", ", next"), ("hi, next", "hi, next"), ("it's?", "it's?"), ("su3cl3!", "你好！")] {
             composer.cancel()
             output = ""
             for key in keys { _ = composer.handle(KeyStroke(.text(String(key)))) }
@@ -211,6 +211,41 @@ enum HeSelfCheck {
                     && output == "你好" + replacement
             } else { phraseChecks["macShiftSymbol-" + String(code) + "-" + key] = false }
         }
+        // Width replacement uses actual AppKit key translation, including
+        // English and Chinese prefixes and both punctuation preferences.
+        for (key, code, half, full) in [(":", UInt16(41), ":", "："), ("(", 25, "(", "（"), (")", 29, ")", "）")] {
+            for prefix in ["", "hello", "su3cl3"] {
+                for halfWidth in [false, true] {
+                    composer.cancel(); output = ""
+                    composer.settings.halfWidthPunctuation = halfWidth
+                    for key in prefix { _ = composer.handle(KeyStroke(.text(String(key)))) }
+                    let before = composer.snapshot.text
+                    let event = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .shift,
+                        timestamp: 0, windowNumber: 0, context: nil, characters: key,
+                        charactersIgnoringModifiers: key, isARepeat: false, keyCode: code)
+                    let check = "symbolWidth-\(key)-\(prefix)-\(halfWidth)"
+                    guard let event, let stroke = HeKeyEventAdapter.stroke(from: event, settings: composer.settings) else {
+                        phraseChecks[check] = false; continue
+                    }
+                    _ = composer.handle(stroke)
+                    let current = String(composer.snapshot.text.dropFirst(before.count))
+                    _ = composer.handle(KeyStroke(.down))
+                    let currentFirst = composer.snapshot.candidates.first?.text == current
+                    let other = current == half ? full : half
+                    guard let candidate = composer.snapshot.candidates.first(where: { $0.text == other }) else {
+                        phraseChecks[check] = false; continue
+                    }
+                    composer.chooseCandidate(id: candidate.id)
+                    _ = composer.handle(KeyStroke(.down))
+                    let reopened = composer.snapshot.candidates.first?.text == other
+                        && composer.snapshot.candidates.contains { $0.text == current }
+                    _ = composer.handle(KeyStroke(.escape))
+                    _ = composer.handle(KeyStroke(.enter))
+                    phraseChecks[check] = currentFirst && reopened && output == before + other
+                }
+            }
+        }
+        composer.settings.halfWidthPunctuation = false
         composer.cancel()
         for key in "u3ru/" {_=composer.handle(KeyStroke(.text(String(key))))}
         _=composer.handle(KeyStroke(.down))
