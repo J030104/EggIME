@@ -177,6 +177,22 @@ final class HeInputController: IMKInputController {
     }
     override func menu() -> NSMenu! { inputMenu.makeMenu() }
     override func showPreferences(_ sender: Any?) { flushForUserInterface(); HeApplicationController.shared.showPreferences(sender) }
+    // InputMethodKit delivers system input-source menu selectors to this
+    // controller, regardless of NSMenuItem.target in the returned NSMenu.
+    @objc private func toggleMixed(_ sender: Any?) { inputMenu.toggleMixed(sender) }
+    @objc private func toggleEnglish(_ sender: Any?) { inputMenu.toggleEnglish(sender) }
+    @objc private func toggleHalfWidth(_ sender: Any?) { inputMenu.toggleHalfWidth(sender) }
+    @objc private func toggleBopomofo(_ sender: Any?) { inputMenu.toggleBopomofo(sender) }
+    @objc private func toggleBoundarySpace(_ sender: Any?) { inputMenu.toggleBoundarySpace(sender) }
+    @objc private func toggleCompletionSpace(_ sender: Any?) { inputMenu.toggleCompletionSpace(sender) }
+    @objc private func toggleBouncer(_ sender: Any?) { inputMenu.toggleBouncer(sender) }
+    @objc private func toggleFloating(_ sender: Any?) { inputMenu.toggleFloating(sender) }
+    @objc private func unlock(_ sender: Any?) { inputMenu.unlock(sender) }
+    @objc private func showVocabulary(_ sender: Any?) { flushForUserInterface(); inputMenu.showVocabulary(sender) }
+    @objc private func showSnippets(_ sender: Any?) { flushForUserInterface(); inputMenu.showSnippets(sender) }
+    @objc private func showAbout(_ sender: Any?) { flushForUserInterface(); inputMenu.showAbout(sender) }
+    @objc private func checkForUpdates(_ sender: Any?) { flushForUserInterface(); inputMenu.checkForUpdates(sender) }
+
 
     override func commitComposition(_ sender: Any!) {
         guard !inserting else { return }

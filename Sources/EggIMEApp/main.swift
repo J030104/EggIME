@@ -2,6 +2,7 @@ import AppKit
 import Carbon
 import InputMethodKit
 import EggIMECore
+import ObjectiveC
 import Darwin
 
 enum HeInputSourceRegistration {
@@ -76,6 +77,27 @@ enum HeInputSourceRegistration {
 }
 
 enum HeSelfCheck {
+    @MainActor
+    static func inputMenuActions() -> Int32 {
+        // IMK dispatches input-source menu selectors to HeInputController,
+        // not to NSMenuItem.target. Inspect the actual compiled action methods.
+        var count: UInt32 = 0
+        guard let methods = class_copyMethodList(HeInputMenuController.self, &count) else { return 2 }
+        defer { free(methods) }
+        var checks: [String: Bool] = [:]
+        for index in 0..<Int(count) {
+            let method = methods[index]
+            let selector = method_getName(method)
+            let name = NSStringFromSelector(selector)
+            guard name.hasSuffix(":"), method_getNumberOfArguments(method) == 3 else { continue }
+            checks[name] = class_getInstanceMethod(HeInputController.self, selector) != nil
+        }
+        let passed = checks["checkForUpdates:"] == true && checks["showPreferences:"] == true && checks.values.allSatisfy { $0 }
+        HeInputSourceRegistration.emit(["passed": passed, "checks": checks,
+            "personalSettingsLoaded": false, "visibleWindowsOpened": false,
+            "dispatchContract": "IMKInputController.doCommandBySelector:commandDictionary:"])
+        return passed ? 0 : 1
+    }
     @MainActor
     static func preferences() -> Int32 {
         _ = NSApplication.shared
@@ -336,6 +358,8 @@ if arguments.contains("--update-source-check") || arguments.contains("--update-d
     dispatchMain()
 }
 if arguments.contains("--version") { print(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.2.0"); exit(0) }
+if arguments.contains("--input-menu-check") { exit(MainActor.assumeIsolated { HeSelfCheck.inputMenuActions() }) }
+if arguments.contains("--updater-ui-check") { exit(MainActor.assumeIsolated { GitHubUpdater.checkInterface() }) }
 if arguments.contains("--self-check") { exit(HeSelfCheck.run()) }
 if arguments.contains("--editor-check") { exit(MainActor.assumeIsolated { HeSelfCheck.editor() }) }
 if arguments.contains("--preferences-check") { exit(MainActor.assumeIsolated { HeSelfCheck.preferences() }) }

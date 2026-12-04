@@ -65,6 +65,75 @@ final class GitHubUpdater {
         panel.window.makeKeyAndOrderFront(nil)
         progress = panel
     }
+    /// Runs only in a separate verification process. It observes and dismisses
+    /// this process's own update dialogs without accessibility automation,
+    /// downloading an update, or changing the installed input method.
+    static func checkInterface() -> Int32 {
+        _ = NSApplication.shared
+        NSApp.setActivationPolicy(.accessory)
+        let updater = GitHubUpdater()
+        var checks = ["firstProgressVisible": false, "secondProgressVisible": false,
+                      "firstResultVisible": false, "secondResultVisible": false,
+                      "cancelledBothResults": false, "busyCleared": false, "noWindowsLeft": false]
+        var attempts = 0
+        var dismissed = 0
+        var timedOut = false
+        let deadline = Date().addingTimeInterval(45)
+        func views(_ view: NSView) -> [NSView] { [view] + view.subviews.flatMap(views) }
+        func start() {
+            updater.check()
+            attempts += 1
+            checks[attempts == 1 ? "firstProgressVisible" : "secondProgressVisible"] = updater.progress?.window.isVisible == true
+        }
+        func stop() {
+            NSApp.stop(nil)
+            if let event = NSEvent.otherEvent(with: .applicationDefined, location: .zero, modifierFlags: [],
+                timestamp: 0, windowNumber: 0, context: nil, subtype: 0, data1: 0, data2: 0) {
+                NSApp.postEvent(event, atStart: true)
+            }
+        }
+        let timer = Timer(timeInterval: 0.05, repeats: true) { _ in
+            MainActor.assumeIsolated {
+                if Date() > deadline {
+                    timedOut = true
+                    if NSApp.modalWindow != nil { NSApp.abortModal() }
+                    updater.progress?.window.close()
+                    stop()
+                    return
+                }
+                if let window = NSApp.modalWindow, let content = window.contentView {
+                    let controls = views(content)
+                    let labels = controls.compactMap { ($0 as? NSTextField)?.stringValue }
+                    let validResult = labels.contains { $0.hasPrefix("發現更新 ") || $0 == "已是最新版本" }
+                    checks[dismissed == 0 ? "firstResultVisible" : "secondResultVisible"] = validResult && window.isVisible
+                    let buttons = controls.compactMap { $0 as? NSButton }
+                    // Never press the download/install action during this check.
+                    if let cancel = buttons.first(where: { $0.title == "取消" }) ?? buttons.first(where: { ["好", "OK"].contains($0.title) }) {
+                        dismissed += 1
+                        cancel.performClick(nil)
+                    }
+                    return
+                }
+                if dismissed == 1 && !updater.busy && attempts == 1 { start() }
+                if dismissed == 2 && !updater.busy {
+                    checks["cancelledBothResults"] = true
+                    checks["busyCleared"] = true
+                    checks["noWindowsLeft"] = !NSApp.windows.contains { $0.isVisible }
+                    stop()
+                }
+            }
+        }
+        RunLoop.main.add(timer, forMode: .default)
+        RunLoop.main.add(timer, forMode: .modalPanel)
+        start()
+        NSApp.run()
+        timer.invalidate()
+        let passed = !timedOut && checks.values.allSatisfy { $0 }
+        HeInputSourceRegistration.emit(["passed": passed, "checks": checks, "timedOut": timedOut,
+            "attempts": attempts, "dismissed": dismissed, "installed": false,
+            "physicalSystemMenuClicked": false, "personalSettingsLoaded": false])
+        return passed ? 0 : 1
+    }
     nonisolated static func run(_ executable: String, _ arguments: [String]) throws {
         let process = Process(); process.executableURL = URL(fileURLWithPath: executable); process.arguments = arguments
         process.standardOutput = FileHandle.nullDevice; process.standardError = FileHandle.standardError

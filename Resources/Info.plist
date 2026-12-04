@@ -19,9 +19,9 @@
 	<key>CFBundleSignature</key>
 	<string>EGIM</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.2.2</string>
+	<string>1.2.3</string>
 	<key>CFBundleVersion</key>
-	<string>2026120401</string>
+	<string>2026120402</string>
 	<key>CFBundleIconFile</key>
 	<string>EggIME</string>
 	<key>LSMinimumSystemVersion</key>

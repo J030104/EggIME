@@ -108,14 +108,14 @@ final class HeInputMenuController: NSObject {
         if commit { controller?.flushForUserInterface() }
         SettingsStore.shared.update { $0[keyPath: key].toggle() }
     }
-    @objc private func toggleMixed(_ sender: Any?) { toggle(\.smartModeEnabled, commit: true) }
-    @objc private func toggleEnglish(_ sender: Any?) { toggle(\.englishOnly, commit: true) }
-    @objc private func toggleHalfWidth(_ sender: Any?) { toggle(\.halfWidthPunctuation) }
-    @objc private func toggleBopomofo(_ sender: Any?) { toggle(\.bopomofoOutput, commit: true) }
-    @objc private func toggleBoundarySpace(_ sender: Any?) { toggle(\.autoSpaceBetweenChineseAndEnglish) }
-    @objc private func toggleCompletionSpace(_ sender: Any?) { toggle(\.spaceAfterEnglishCompletion) }
-    @objc private func toggleBouncer(_ sender: Any?) { toggle(\.meowBouncerEnabled) }
-    @objc private func toggleFloating(_ sender: Any?) {
+    @objc func toggleMixed(_ sender: Any?) { toggle(\.smartModeEnabled, commit: true) }
+    @objc func toggleEnglish(_ sender: Any?) { toggle(\.englishOnly, commit: true) }
+    @objc func toggleHalfWidth(_ sender: Any?) { toggle(\.halfWidthPunctuation) }
+    @objc func toggleBopomofo(_ sender: Any?) { toggle(\.bopomofoOutput, commit: true) }
+    @objc func toggleBoundarySpace(_ sender: Any?) { toggle(\.autoSpaceBetweenChineseAndEnglish) }
+    @objc func toggleCompletionSpace(_ sender: Any?) { toggle(\.spaceAfterEnglishCompletion) }
+    @objc func toggleBouncer(_ sender: Any?) { toggle(\.meowBouncerEnabled) }
+    @objc func toggleFloating(_ sender: Any?) {
         guard let controller, !controller.hostIdentifier.isEmpty else { return }
         controller.flushForUserInterface()
         let identifier = controller.hostIdentifier
@@ -124,10 +124,10 @@ final class HeInputMenuController: NSObject {
             else { $0.floatingHosts.append(identifier) }
         }
     }
-    @objc private func unlock(_ sender: Any?) { controller?.unlock() }
-    @objc private func showPreferences(_ sender: Any?) { HeApplicationController.shared.showPreferences(sender) }
-    @objc private func showVocabulary(_ sender: Any?) { HeApplicationController.shared.showVocabulary(sender) }
-    @objc private func showSnippets(_ sender: Any?) { HeApplicationController.shared.showSnippets(sender) }
-    @objc private func checkForUpdates(_ sender: Any?) { HeApplicationController.shared.checkForUpdates(sender) }
-    @objc private func showAbout(_ sender: Any?) { HeApplicationController.shared.showAbout(sender) }
+    @objc func unlock(_ sender: Any?) { controller?.unlock() }
+    @objc func showPreferences(_ sender: Any?) { HeApplicationController.shared.showPreferences(sender) }
+    @objc func showVocabulary(_ sender: Any?) { HeApplicationController.shared.showVocabulary(sender) }
+    @objc func showSnippets(_ sender: Any?) { HeApplicationController.shared.showSnippets(sender) }
+    @objc func checkForUpdates(_ sender: Any?) { HeApplicationController.shared.checkForUpdates(sender) }
+    @objc func showAbout(_ sender: Any?) { HeApplicationController.shared.showAbout(sender) }
 }
