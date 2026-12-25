@@ -146,14 +146,6 @@ final class PreferencesWindowController: NSWindowController, NSTextFieldDelegate
             self.toggle("用 ↑ 就地切換同音候選字", key: \.upArrowCyclesCandidates, in: stack)
         })
         tabs.addTabViewItem(tab("shortcuts", "快捷鍵") { stack in
-            self.section("切換純英文模式", in: stack)
-            self.popup("Shift 切換方式", key: \.shiftShortcut, choices: [
-                ("按兩下右 Shift", 0), ("按一下右 Shift", 1),
-                ("按兩下左 Shift", 2), ("按一下左 Shift", 3),
-                ("按兩下任一側 Shift", 4), ("按一下任一側 Shift", 5),
-                ("只用輸入法選單", 6),
-            ], in: stack)
-            self.note("按住 Shift 輸入大寫字母時，不應切換模式。", in: stack)
             self.section("接受與取消", in: stack)
             self.toggle("用 → 接受英文建議", key: \.rightArrowAcceptsPrediction, in: stack, help: "只在目前輸入內容的尾端接受建議；句子中間仍用來移動游標。")
             self.toggle("Esc 清空整段組字", key: \.escClearsComposition, in: stack, help: "關閉時，Esc 先收起候選視窗。")

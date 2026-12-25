@@ -92,12 +92,11 @@ private func regressionType(_ text: String, _ composer: IMEComposer) {
     defer { try? FileManager.default.removeItem(at: folder) }
     for punctuation in [",", ".", "<", ">"] {
         composer.cancel()
-        // Bare period normally commits the sentence immediately; replacement
-        // applies only while punctuation is still in the composition.
+        // Some clients send Shift-period as "." with the Shift flag instead of ">".
         composer.settings.holdFinishedSentences = punctuation == "."
         regressionType("su3cl3", composer)
         composer.handle(KeyStroke(.text(punctuation), keyCode: [",", "<"].contains(punctuation) ? 43 : 47,
-                                  shift: ["<", ">"].contains(punctuation)))
+                                  shift: punctuation != ","))
         let before = composer.snapshot.text
         #expect(composer.handle(KeyStroke(.down)))
         let isComma = before.hasSuffix("，")
@@ -273,6 +272,11 @@ private func regressionType(_ text: String, _ composer: IMEComposer) {
             composer.contextBeforeCursor = host
             regressionType(keys, composer)
             composer.handle(KeyStroke(.text(key), keyCode: code, shift: shift))
+            if key == "." && expected.hasSuffix("。") {
+                #expect(composer.snapshot.bopomofo == "ㄡ")
+                composer.handle(KeyStroke(.backspace))
+                composer.handle(KeyStroke(.text(">"), keyCode: 47, shift: true))
+            }
             #expect(output + composer.snapshot.text == expected, "host=\(host), keys=\(keys), key=\(key)")
             composer.handle(KeyStroke(.enter))
             #expect(output == expected)
@@ -286,13 +290,15 @@ private func regressionType(_ text: String, _ composer: IMEComposer) {
     for (keys, expected) in [
         ("well, it's fine. really? yes!", "well, it's fine. really? yes!"),
         ("hi, can you help?", "hi, can you help?"),
-        ("su3cl3,su3cl3.su3cl3?su3cl3!", "你好，你好。你好？你好！"),
+        ("su3cl3,su3cl3>su3cl3?su3cl3!", "你好，你好。你好？你好！"),
         ("su3cl3hi, it's fine!", "你好hi, it's fine!")
     ] {
         composer.cancel()
         var output = ""
         composer.onCommit = { output += $0 }
-        regressionType(keys, composer)
+        for key in keys {
+            composer.handle(KeyStroke(.text(String(key)), shift: key == ">"))
+        }
         composer.handle(KeyStroke(.enter))
         #expect(output == expected)
     }
@@ -347,4 +353,30 @@ private func regressionType(_ text: String, _ composer: IMEComposer) {
         composer.handle(KeyStroke(.enter))
         #expect(output == prefix + ", next")
     }
+}
+
+@Test func spouseStartsNewOuSyllableAfterChinese() {
+    let (composer, folder) = regressionComposer()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    var output = ""
+    composer.onCommit = { output += $0 }
+    regressionType("qo4", composer)
+    composer.handle(KeyStroke(.text("."), keyCode: 47))
+    #expect(composer.snapshot.bopomofo == "ㄡ")
+    regressionType("3", composer)
+    #expect(composer.engine.state.readings == ["ㄆㄟˋ", "ㄡˇ"])
+    composer.handle(KeyStroke(.text(">"), keyCode: 47, shift: true))
+    composer.handle(KeyStroke(.enter))
+    #expect(output == "配偶。")
+}
+
+@Test func legacyShiftModeCannotRestoreEnglishOnly() throws {
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: url) }
+    try #"{"englishOnly":true,"shiftShortcut":1,"halfWidthPunctuation":true}"#.write(to:url,atomically:true,encoding:.utf8)
+    let store = SettingsStore(url:url)
+    #expect(!store.value.englishOnly)
+    #expect(store.value.halfWidthPunctuation)
+    store.update { $0.englishOnly = true }
+    #expect(SettingsStore(url:url).value.englishOnly)
 }

@@ -10,13 +10,13 @@
 
 ## 下載與核對
 
-下載官方 Release 的 `EggIME-1.2.5-macOS-arm64.zip` 及 `SHA256SUMS.txt`。兩個檔案放在同一資料夾時執行（以下以 ~/Downloads 為例，其他位置請使用實際路徑）：
+下載官方 Release 的 `EggIME-1.2.6-macOS-arm64.zip` 及 `SHA256SUMS.txt`。兩個檔案放在同一資料夾時執行（以下以 ~/Downloads 為例，其他位置請使用實際路徑）：
 
 ```sh
 cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt
 ```
 
-確認輸出明確列出本次 `EggIME-1.2.5-macOS-arm64.zip: OK` 後再完整解壓縮。若 checksum 被瀏覽器更名，請使用本次下載檔的實際名稱；其他版本的 OK 不代表本次檔案通過。核對失敗時停止，不要繼續安裝。保留同層 `EggIME.app` 與 `install.command`；安裝包不需要 Xcode 或 build-app.sh。
+確認輸出明確列出本次 `EggIME-1.2.6-macOS-arm64.zip: OK` 後再完整解壓縮。若 checksum 被瀏覽器更名，請使用本次下載檔的實際名稱；其他版本的 OK 不代表本次檔案通過。核對失敗時停止，不要繼續安裝。保留同層 `EggIME.app` 與 `install.command`；安裝包不需要 Xcode 或 build-app.sh。
 
 ## 安裝到目前使用者
 
@@ -25,7 +25,7 @@ cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt
 在解壓縮的資料夾執行：
 
 ```sh
-cd ~/Downloads/EggIME-1.2.5-macOS-arm64 &&
+cd ~/Downloads/EggIME-1.2.6-macOS-arm64 &&
 bash ./install.command --check &&
 bash ./install.command
 ```

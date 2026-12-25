@@ -7,6 +7,7 @@ import Testing
 private enum MixedInput {
     case chinese(String)
     case literal(String)
+    case chinesePeriod
 }
 
 private struct MixedCase {
@@ -27,7 +28,7 @@ private let mixedCases: [MixedCase] = [
     .init(name: "Hello then further Chinese", input: [.chinese("ㄕㄨ ㄖㄨˋ"), .literal("Hello"), .chinese("ㄗㄞˋ ㄒㄧㄡ ㄍㄞˇ")], expected: "輸入Hello再修改"),
     .init(name: "two English brands", input: [.literal("EggIME"), .chinese("ㄏㄢˋ"), .literal("Zing"), .chinese("ㄉㄡ ㄎㄜˇ ㄧˇ")], expected: "EggIME和Zing都可以"),
     .init(name: "Chinese comma English exclamation", input: [.chinese("ㄋㄧˇ ㄏㄠˇ"), .literal(",Hello!")], expected: "你好，Hello!"),
-    .init(name: "English comma Chinese period", input: [.literal("Hello,"), .chinese("ㄕˋ ㄐㄧㄝˋ"), .literal(".")], expected: "Hello,世界。"),
+    .init(name: "English comma Chinese period", input: [.literal("Hello,"), .chinese("ㄕˋ ㄐㄧㄝˋ"), .chinesePeriod], expected: "Hello,世界。"),
     .init(name: "manual spaces around brand", input: [.chinese("ㄨㄛˇ ㄩㄥˋ"), .literal(" EggIME "), .chinese("ㄕㄨ ㄖㄨˋ ㄓㄨㄥ ㄨㄣˊ")], expected: "我用 EggIME 輸入中文"),
     .init(name: "literal version and Chinese suffix", input: [.literal("EggIME 0.1.0 "), .chinese("ㄎㄜˇ ㄧˇ ㄕㄨ ㄖㄨˋ")], expected: "EggIME 0.1.0 可以輸入"),
 ]
@@ -69,6 +70,7 @@ struct MixedSentenceTests {
         for item in sample.input {
             switch item {
             case .chinese(let readings): mixedType(mixedKeys(readings), into: composer)
+            case .chinesePeriod: composer.handle(KeyStroke(.text(">"), keyCode: 47, shift: true))
             case .literal(let text): mixedType(text, into: composer)
             }
         }

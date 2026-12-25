@@ -48,7 +48,6 @@ public struct IMESettings: Codable, Equatable {
     public var upArrowCyclesCandidates = true
     public var escClearsComposition = true
     public var backtickBehavior = 0
-    public var shiftShortcut = 0
     public var meowBouncerEnabled = false
     public var meowSensitivity = 1
     public var floatingHosts: [String] = []
@@ -92,6 +91,8 @@ public final class SettingsStore {
            let defaultData=try? JSONEncoder().encode(defaults),
            var merged=try? JSONSerialization.jsonObject(with:defaultData) as? [String:Any] {
             merged.merge(saved){_,saved in saved}
+            // Legacy Shift taps could persist English-only by accident. New saves omit this key.
+            if saved["shiftShortcut"] != nil { merged["englishOnly"] = false }
             if let mergedData=try? JSONSerialization.data(withJSONObject:merged),let decoded=try? JSONDecoder().decode(IMESettings.self,from:mergedData) {value=decoded}
             else {value=defaults}
         } else {value=defaults}

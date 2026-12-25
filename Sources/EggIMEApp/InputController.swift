@@ -101,13 +101,9 @@ final class HeInputController: IMKInputController {
     private lazy var inputMenu = HeInputMenuController(controller: self)
     private var currentClient: (any IMKTextInput)?
     private var rerankWork: DispatchWorkItem?
-    private var modeHintWork: DispatchWorkItem?
     private var markedByUs = false
     private var inserting = false
     private var active = false
-    private struct ShiftPress { var began: TimeInterval; var interrupted: Bool }
-    private var shiftPresses: [UInt16: ShiftPress] = [:]
-    private var lastShiftTap: (code: UInt16, time: TimeInterval)?
 
     var hostIdentifier: String { currentClient?.bundleIdentifier() ?? "" }
     var hostName: String {
@@ -146,8 +142,6 @@ final class HeInputController: IMKInputController {
         if let client = sender as? any IMKTextInput { currentClient = client }
         flushForUserInterface()
         active = false
-        shiftPresses.removeAll()
-        lastShiftTap = nil
         if HeApplicationController.shared.activeInputController === self {
             HeApplicationController.shared.activeInputController = nil
             HeApplicationController.shared.reranker.cancel()
@@ -173,7 +167,7 @@ final class HeInputController: IMKInputController {
     }
 
     override func recognizedEvents(_ sender: Any!) -> Int {
-        return Int(NSEvent.EventTypeMask([.keyDown, .flagsChanged]).rawValue)
+        return Int(NSEvent.EventTypeMask.keyDown.rawValue)
     }
     override func menu() -> NSMenu! { inputMenu.makeMenu() }
     override func showPreferences(_ sender: Any?) { flushForUserInterface(); HeApplicationController.shared.showPreferences(sender) }
@@ -211,11 +205,7 @@ final class HeInputController: IMKInputController {
         guard !inserting else { return false }
         if let client = sender as? any IMKTextInput { currentClient = client }
         guard let event else { flushForUserInterface(); return false }
-        if event.type == .flagsChanged { return handleShift(event) }
         guard event.type == .keyDown, let client = currentClient else { return false }
-        for code in shiftPresses.keys { shiftPresses[code]?.interrupted = true }
-        lastShiftTap = nil
-        modeHintWork?.cancel()
         composer.contextBeforeCursor = HeHostTextContext.beforeInsertion(in: client)
         if event.modifierFlags.contains([.command, .control]) {
             switch event.charactersIgnoringModifiers?.lowercased() {
@@ -234,7 +224,6 @@ final class HeInputController: IMKInputController {
 
     func flushForUserInterface() {
         rerankWork?.cancel()
-        modeHintWork?.cancel()
         if HeApplicationController.shared.activeInputController === self { HeApplicationController.shared.reranker.cancel() }
         if composer.hasComposition { composer.commitForHost() }
         candidatesPanel.hide()
@@ -334,42 +323,6 @@ final class HeInputController: IMKInputController {
         DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(100), execute: work)
     }
 
-    private func handleShift(_ event: NSEvent) -> Bool {
-        let code = event.keyCode
-        guard code == 56 || code == 60 else {
-            for key in shiftPresses.keys { shiftPresses[key]?.interrupted = true }
-            lastShiftTap = nil
-            return false
-        }
-        let setting = composer.settings.shiftShortcut
-        guard setting < 6 else { shiftPresses.removeAll(); lastShiftTap = nil; return false }
-        if let press = shiftPresses.removeValue(forKey: code) {
-            let allowed = setting >= 4 || (setting <= 1 ? code == 60 : code == 56)
-            guard allowed, !press.interrupted, event.timestamp - press.began <= 0.45,
-                  !event.modifierFlags.contains(.command), !event.modifierFlags.contains(.control), !event.modifierFlags.contains(.option) else { lastShiftTap = nil; return false }
-            let single = setting == 1 || setting == 3 || setting == 5
-            if single || (lastShiftTap.map { event.timestamp - $0.time <= 0.35 && (setting >= 4 || $0.code == code) } ?? false) {
-                lastShiftTap = nil
-                toggleMode(\.englishOnly)
-                if let client = currentClient {
-                    compositionPanel.show(text: composer.settings.englishOnly ? "英文模式" : "中文與英文混打", prediction: "", anchor: HeHostTextContext.anchor(in: client, cursorUTF16: 0))
-                    let work = DispatchWorkItem { [weak self] in
-                        guard let self else { return }
-                        self.present(self.composer.snapshot)
-                    }
-                    modeHintWork = work
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.1, execute: work)
-                }
-                return true
-            }
-            lastShiftTap = (code, event.timestamp)
-        } else if event.modifierFlags.contains(.shift) {
-            let simultaneous = !shiftPresses.isEmpty
-            for key in shiftPresses.keys { shiftPresses[key]?.interrupted = true }
-            shiftPresses[code] = ShiftPress(began: event.timestamp, interrupted: simultaneous)
-        }
-        return false
-    }
 }
 
 @MainActor

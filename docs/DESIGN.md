@@ -38,7 +38,7 @@ flowchart TD
 | `Sources/EggIMECore/MeowBouncer.swift` | 快速輸入與持續重複的偵測，不作全系統鍵盤攔截 |
 | `Sources/EggIMECore/RerankService.swift` | 子程序、本機協定、非同步啟動、取消、冷卻、有上限的重新啟動 |
 | `Sources/EggIMECore/Models.swift` | 設定預設與保存、App 內資源定位、候選／快捷文字模型 |
-| `Sources/EggIMEApp/InputController.swift` | IMK client、UTF-16 宿主文字範圍、標記與插入、Shift 左右側、AI debounce |
+| `Sources/EggIMEApp/InputController.swift` | IMK client、UTF-16 宿主文字範圍、標記與插入、AI debounce |
 | `Sources/EggIMEApp/CandidatePanel.swift` | 不奪走輸入焦點的候選視窗、頁面、欄列、螢幕邊界與滑鼠選字 |
 | `Sources/EggIMEApp/PreferencesWindow.swift` | 設定與資料夾操作；儲存失敗可顯示於視窗 |
 | `Sources/EggIMEApp/VocabularyWindow.swift` | 中文、英文、排除詞與快捷文字編輯，儲存後通知重載 |
@@ -64,7 +64,7 @@ flowchart TD
 5. 實體數字鍵盤直接輸出。
 6. 空白、反引號、一般文字、Enter／Tab／方向鍵與編輯鍵。
 
-原生 adapter 另在這之前處理只按 Shift 的單擊／雙擊，以及 Control＋Command 的輸出模式切換。Shift 同時用來打字時不算純 Shift 點擊。
+原生 adapter 只接收 keyDown，處理 Control＋Command 的輸出模式切換。純英文模式預設關閉，只能從選單或偏好設定切換。
 
 ## 手動記憶與 AI
 

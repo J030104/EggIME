@@ -521,7 +521,10 @@ public final class IMEComposer {
             } ?? false
             let followsChineseText = raw.isEmpty && (char == "," || char == ".") && chineseContextBeforeCaret
             let leadingFinal = (!followsChineseText || extendsPrevious) && raw.isEmpty && PhoneticBuffer.map[char]?.category == .final && left.last?.piece.kind != .english && (engine.state.readings.isEmpty || extendsPrevious)
-            let canBeReading = !settings.englishOnly && !capsLock && !isNumeric && (leadingFinal || (!raw.isEmpty && (wholeReading || hasPhoneticTail(continuingWith:char))))
+            // The period key also starts ㄡ after a completed reading (配 + 偶).
+            // Shift-period is handled explicitly before phonetic input.
+            let startsOu = char == "." && raw.isEmpty && chineseContextBeforeCaret
+            let canBeReading = !settings.englishOnly && !capsLock && !isNumeric && (startsOu || leadingFinal || (!raw.isEmpty && (wholeReading || hasPhoneticTail(continuingWith:char))))
             if !canBeReading {
                 resolvePendingBeforeLiteralPunctuation()
                 let englishContext = settings.englishOnly || capsLock || !raw.isEmpty || (settings.smartModeEnabled && !plainMode && !chineseContextBeforeCaret)
