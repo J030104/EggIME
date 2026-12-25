@@ -82,6 +82,7 @@ BACKUP_ROOT="$INSTALL_LIBRARY/Application Support/EggIME/Install Backups"
 mkdir -p "$INPUT_METHODS"
 STAGING="$(mktemp -d "$INPUT_METHODS/.EggIME-install.XXXXXX")"
 BACKUP=''
+PREVIOUS=none
 cleanup() {
     if [[ -n "$BACKUP" && ! -e "$TARGET" && -d "$BACKUP" ]]; then mv "$BACKUP" "$TARGET" || true; fi
     rm -rf "$STAGING"
@@ -95,6 +96,7 @@ if [[ -e "$TARGET" ]]; then
         printf '安裝位置已有其他應用程式，未覆蓋。\n' >&2
         exit 1
     fi
+    PREVIOUS="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$TARGET/Contents/Info.plist")"
     mkdir -p "$BACKUP_ROOT"
     BACKUP="$BACKUP_ROOT/EggIME-$(date +%Y%m%d-%H%M%S)-$$.app"
     mv "$TARGET" "$BACKUP"
@@ -106,11 +108,14 @@ if [[ "$STAGING_ONLY" == true ]]; then
 fi
 printf '檔案已安裝：%s\n' "$TARGET"
 set +e
-"$TARGET/Contents/MacOS/EggIME" --register
+"$TARGET/Contents/MacOS/EggIME" --register --previous-version "$PREVIOUS"
 REGISTER_STATUS=$?
 set -e
 if [[ "$REGISTER_STATUS" -ne 0 ]]; then
     printf '檔案已安裝，但系統註冊尚需確認。請重新登入，再到「系統設定 → 鍵盤 → 輸入方式」加入蛋注音。\n'
     exit "$REGISTER_STATUS"
+fi
+if [[ -n "$BACKUP" && "$BACKUP" == "$BACKUP_ROOT"/EggIME-*.app ]]; then
+    mv "$BACKUP" "$STAGING/previous"
 fi
 printf '請從輸入來源選單選擇「蛋注音」開始使用；原有輸入法與目前輸入來源均未被替換。\n'

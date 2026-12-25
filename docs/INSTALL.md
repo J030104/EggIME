@@ -8,15 +8,36 @@
 
 只使用 macOS 對單一 App 的例外，不要停用 Gatekeeper、SIP 或全域安全檢查。[Apple 官方說明](https://support.apple.com/en-us/102445)。
 
-## 下載與核對
+## 已安裝蛋注音，如何更新？
 
-下載官方 Release 的 `EggIME-1.2.6-macOS-arm64.zip` 及 `SHA256SUMS.txt`。兩個檔案放在同一資料夾時執行（以下以 ~/Downloads 為例，其他位置請使用實際路徑）：
+**版本管理**　預設不保留舊版。可選擇最近 1～5 版，下次成功切換時套用。選擇 GitHub 上的版本後按「只下載保留」可另外保留指定版本。選本機副本後可切換或移除。切回舊版後，功能和更新流程也會回到當時的版本。舊版留下的備份不會自動刪除。
+
+**安裝紀錄**　只在本機記錄時間、版本與結果。舊版備份時間代表當時有該版本，不代表首次安裝日期。從「檢查更新…」開啟視窗即可查看。
+
+**目前使用 v1.2.7 或更新版本**　先完成正在輸入的句子，從輸入法選單選「檢查更新…」。有新版時按「下載並安裝」確認一次，接著在視窗查看進度和結果，不必開啟終端機。蛋注音會驗證安裝包、保留設定與詞彙。安裝時會短暫切到系統英文，完成後會嘗試恢復原本的蛋注音模式。如果 macOS 阻擋新版，請先看下方「允許已安裝的 App 開啟」。
+
+**目前使用 v1.2.6 或更早版本**　升到 v1.2.7 這一次仍由舊版負責更新。選「檢查更新…」→「下載更新」→「安裝並結束蛋注音」。安裝完成後，從輸入來源選單重新選取蛋注音。若沒有更新選項，可直接依下方步驟手動安裝。
+
+### 已經下載，但不知道有沒有裝好
+
+在終端機執行下列指令，查看安裝位置的版本。下載資料夾可能另有一份新版。
+
+```sh
+/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$HOME/Library/Input Methods/EggIME.app/Contents/Info.plist"
+```
+
+- **仍是舊版**　舊程序若一直執行，安裝器會停止以免覆蓋使用中的 App。切到 ABC，開啟「活動監視器」，搜尋 `EggIME`，選取後按停止 →「結束」。確認程序消失，再依下方步驟手動安裝。
+- **已是新版**　若還不能輸入，先確認已允許安裝位置的 App 開啟並選取蛋注音，再試打。請勿重複安裝。
+
+## 手動下載與核對
+
+下載[官方 Release](https://github.com/J030104/EggIME/releases/tag/v1.2.7) 的 `EggIME-1.2.7-macOS-arm64.zip` 及 `SHA256SUMS.txt`。兩個檔案放在同一資料夾時執行（以下以 ~/Downloads 為例，其他位置請使用實際路徑）：
 
 ```sh
 cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt
 ```
 
-確認輸出明確列出本次 `EggIME-1.2.6-macOS-arm64.zip: OK` 後再完整解壓縮。若 checksum 被瀏覽器更名，請使用本次下載檔的實際名稱；其他版本的 OK 不代表本次檔案通過。核對失敗時停止，不要繼續安裝。保留同層 `EggIME.app` 與 `install.command`；安裝包不需要 Xcode 或 build-app.sh。
+確認輸出明確列出本次 `EggIME-1.2.7-macOS-arm64.zip: OK` 後再完整解壓縮。若 checksum 被瀏覽器更名，請使用本次下載檔的實際名稱；其他版本的 OK 不代表本次檔案通過。核對失敗時停止，不要繼續安裝。保留同層 `EggIME.app` 與 `install.command`；安裝包不需要 Xcode 或 build-app.sh。
 
 ## 安裝到目前使用者
 
@@ -25,12 +46,12 @@ cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt
 在解壓縮的資料夾執行：
 
 ```sh
-cd ~/Downloads/EggIME-1.2.6-macOS-arm64 &&
+cd ~/Downloads/EggIME-1.2.7-macOS-arm64 &&
 bash ./install.command --check &&
 bash ./install.command
 ```
 
-不要加 sudo。`--check` 只核對來源、版本、簽章，不安裝或註冊。正式安裝位置是 `~/Library/Input Methods/EggIME.app`；原版備份與個人資料在 `~/Library/Application Support/EggIME/`。
+不要加 sudo。`--check` 只核對來源、版本、簽章，不安裝或註冊。正式安裝位置是 `~/Library/Input Methods/EggIME.app`；既有備份與個人資料在 `~/Library/Application Support/EggIME/`。
 
 直接用 Bash 執行腳本是另一種啟動方式，並不代表它經過 Apple 審查。確認來源且理解腳本用途後才執行。若選擇按兩下 install.command 而被阻擋，可依 Apple 的單一檔案「仍要打開」流程允許腳本；App 本身仍需要下一步。
 

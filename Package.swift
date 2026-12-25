@@ -15,6 +15,7 @@ let package = Package(
         ], publicHeadersPath: "include", cxxSettings:[.headerSearchPath("Vendor/Engine")], linkerSettings:[.linkedFramework("Foundation")]),
         .target(name: "EggIMECore", dependencies:["EggEngineBridge"], resources:[.copy("Resources")]),
         .executableTarget(name: "EggIMEApp", dependencies:["EggIMECore"], linkerSettings:[.linkedFramework("AppKit"),.linkedFramework("InputMethodKit"),.linkedFramework("Carbon")]),
+        .executableTarget(name: "EggIMEUpdater", dependencies: ["EggIMECore"]),
         .testTarget(name:"EggIMECoreTests",dependencies:["EggIMECore"])
     ], cxxLanguageStandard:.cxx20
 )

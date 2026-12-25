@@ -349,7 +349,7 @@ if arguments.contains("--update-source-check") || arguments.contains("--update-d
             let asset = try release.verifiedAsset()
             var result: [String: Any] = ["passed": true, "tag": release.tag_name, "asset": asset.name, "installed": false]
             if arguments.contains("--update-download-check") {
-                let folder = try await GitHubUpdater.prepare(release, asset: asset)
+                let folder = try await UpdatePackage.prepare(release, asset: asset, bundle: .main, resources: AppPaths.resources)
                 result["preparedPackage"] = folder.path
             }
             HeInputSourceRegistration.emit(result); exit(0)
@@ -364,7 +364,21 @@ if arguments.contains("--self-check") { exit(HeSelfCheck.run()) }
 if arguments.contains("--editor-check") { exit(MainActor.assumeIsolated { HeSelfCheck.editor() }) }
 if arguments.contains("--preferences-check") { exit(MainActor.assumeIsolated { HeSelfCheck.preferences() }) }
 if arguments.contains("--status") { HeInputSourceRegistration.emit(HeInputSourceRegistration.status()); exit(0) }
-if arguments.contains("--register") { exit(HeInputSourceRegistration.register()) }
+if arguments.contains("--register") {
+    let result = HeInputSourceRegistration.register()
+    if result == 0, !arguments.contains("--managed-update"),
+       let current = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String {
+        let history = InstallHistory()
+        if let index = arguments.firstIndex(of:"--previous-version"), index + 1 < arguments.count {
+            let previous = arguments[index + 1]
+            if previous == "none" { history.seed(current:current, installed:true) }
+            else if previous.range(of:#"^[0-9]+(\.[0-9]+)+$"#, options:.regularExpression) != nil {
+                history.record(from:previous,to:current,result:"手動安裝完成")
+            }
+        } else { history.seed(current:current) }
+    }
+    exit(result)
+}
 if arguments.contains("--preferences") || arguments.contains("--demo") {
     let running = NSRunningApplication.runningApplications(withBundleIdentifier: HeInputSourceRegistration.bundleIdentifier).contains { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
     if running {
