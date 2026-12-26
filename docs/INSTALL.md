@@ -16,7 +16,7 @@
 
 **目前使用 v1.2.7 或更新版本**　先完成正在輸入的句子，從輸入法選單選「檢查更新…」。有新版時按「下載並安裝」確認一次，接著在視窗查看進度和結果，不必開啟終端機。蛋注音會驗證安裝包、保留設定與詞彙。安裝時會短暫切到系統英文，完成後會嘗試恢復原本的蛋注音模式。如果 macOS 阻擋新版，請先看下方「允許已安裝的 App 開啟」。
 
-**目前使用 v1.2.6 或更早版本**　升到 v1.2.7 這一次仍由舊版負責更新。選「檢查更新…」→「下載更新」→「安裝並結束蛋注音」。安裝完成後，從輸入來源選單重新選取蛋注音。若沒有更新選項，可直接依下方步驟手動安裝。
+**目前使用 v1.2.6 或更早版本**　升到新版這一次仍由舊版負責更新。選「檢查更新…」→「下載更新」→「安裝並結束蛋注音」。安裝完成後，從輸入來源選單重新選取蛋注音。若沒有更新選項，可直接依下方步驟手動安裝。
 
 ### 已經下載，但不知道有沒有裝好
 
@@ -31,13 +31,13 @@
 
 ## 手動下載與核對
 
-下載[官方 Release](https://github.com/J030104/EggIME/releases/tag/v1.2.7) 的 `EggIME-1.2.7-macOS-arm64.zip` 及 `SHA256SUMS.txt`。兩個檔案放在同一資料夾時執行（以下以 ~/Downloads 為例，其他位置請使用實際路徑）：
+下載[官方 Release](https://github.com/J030104/EggIME/releases/tag/v1.2.8) 的 `EggIME-1.2.8-macOS-arm64.zip` 及 `SHA256SUMS.txt`。兩個檔案放在同一資料夾時執行（以下以 ~/Downloads 為例，其他位置請使用實際路徑）：
 
 ```sh
 cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt
 ```
 
-確認輸出明確列出本次 `EggIME-1.2.7-macOS-arm64.zip: OK` 後再完整解壓縮。若 checksum 被瀏覽器更名，請使用本次下載檔的實際名稱；其他版本的 OK 不代表本次檔案通過。核對失敗時停止，不要繼續安裝。保留同層 `EggIME.app` 與 `install.command`；安裝包不需要 Xcode 或 build-app.sh。
+確認輸出明確列出本次 `EggIME-1.2.8-macOS-arm64.zip: OK` 後再完整解壓縮。若 checksum 被瀏覽器更名，請使用本次下載檔的實際名稱；其他版本的 OK 不代表本次檔案通過。核對失敗時停止，不要繼續安裝。保留同層 `EggIME.app` 與 `install.command`；安裝包不需要 Xcode 或 build-app.sh。
 
 ## 安裝到目前使用者
 
@@ -46,7 +46,7 @@ cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt
 在解壓縮的資料夾執行：
 
 ```sh
-cd ~/Downloads/EggIME-1.2.7-macOS-arm64 &&
+cd ~/Downloads/EggIME-1.2.8-macOS-arm64 &&
 bash ./install.command --check &&
 bash ./install.command
 ```

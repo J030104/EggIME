@@ -47,7 +47,7 @@ public struct IMESettings: Codable, Equatable {
     public var spaceOpensCandidates = false
     public var upArrowCyclesCandidates = true
     public var escClearsComposition = true
-    public var backtickBehavior = 0
+    public var backtickBehavior = 2
     public var meowBouncerEnabled = false
     public var meowSensitivity = 1
     public var floatingHosts: [String] = []

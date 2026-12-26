@@ -173,7 +173,7 @@ enum HeSelfCheck {
         let enabledResult = output
         composer.settings.autoSpaceBetweenChineseAndEnglish = false
         var phraseChecks:[String:Bool]=[:]
-        for (keys,expected) in [("u3ru/ ","已經"),("ru xm4","機率"),("283","打"),("u3s ","你"),("284e94","大概"),("56e03","質感")] {
+        for (keys,expected) in [("u3ru/ ","已經"),("ru xm4","機率"),("283","打"),("u3s ","你"),("284e94","大概"),("56e03","質感"),("204e03rm,6","但感覺")] {
             composer.cancel();output=""
             for key in keys {_=composer.handle(KeyStroke(.text(String(key))))}
             _=composer.handle(KeyStroke(.enter))
@@ -206,6 +206,18 @@ enum HeSelfCheck {
             _ = composer.handle(KeyStroke(.text("2")))
             _ = composer.handle(KeyStroke(.enter))
             phraseChecks["punctuation-" + expected] = output == expected
+        }
+        let editingKeys:[(UInt16,NSEvent.ModifierFlags,String,KeyAction)] = [
+            (51, [], "\u{7f}", .backspace), (51, .function, "\u{7f}", .deleteForward),
+            (117, .function, "\u{f728}", .deleteForward), (117, [], "\u{f728}", .deleteForward),
+            (50, [], "`", .text("`")), (50, .shift, "~", .text("~")),
+            (36, .shift, "\r", .enter), (76, .shift, "\u{3}", .enter)
+        ]
+        for (code, flags, text, expected) in editingKeys {
+            let event=NSEvent.keyEvent(with:.keyDown,location:.zero,modifierFlags:flags,timestamp:0,
+                windowNumber:0,context:nil,characters:text,charactersIgnoringModifiers:text,isARepeat:false,keyCode:code)
+            let stroke=event.flatMap {HeKeyEventAdapter.stroke(from:$0,settings:settings)}
+            phraseChecks["editing-\(code)-\(flags.rawValue)"] = stroke?.action == expected && stroke?.shift == flags.contains(.shift)
         }
         // Drive actual NSEvent translation for the reported Shift keys.
         for (key, code, initial, replacement) in [

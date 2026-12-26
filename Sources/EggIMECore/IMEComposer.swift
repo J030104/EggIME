@@ -271,6 +271,12 @@ public final class IMEComposer {
         if settings.meowBouncerEnabled && guardState.record(keyCode:key.keyCode,isRepeat:key.isRepeat,timestamp:key.timestamp) {return true}
         if key.command {if hasComposition {commitForHost()};return false}
         if settings.englishOnly && settings.englishPassThrough {if hasComposition {commitForHost()};return false}
+        // Confirm the displayed composition once, leaving the modified Return
+        // to the client (e.g. insert a newline in a chat field).
+        if key.shift, key.action == .enter {
+            if hasComposition {commitForHost()} else {closeCandidates()}
+            return false
+        }
         if candidateMode == .questionPreview && (key.control || key.option) { closeCandidates() }
         if key.control {
             if case .text("\\")=key.action {showSymbols();return true}
@@ -329,7 +335,6 @@ public final class IMEComposer {
             }
             return true
         case .enter:
-            if key.shift,settings.chinesePredictionEnabled {showContinuations();return candidateMode != .none}
             guard hasComposition else {return false}
             if !preparePendingForCommit() {return true}
             commit();return true
@@ -685,6 +690,9 @@ public final class IMEComposer {
                   syllableCount >= (strongEnglishTail ? 2 : 1),
                   !strongEnglishTail || tail.hasExplicitTone,
                   engine.canRead(tail.slots.reading) else {continue}
+            // A third syllable can disambiguate an apparent exponent:
+            // 204e03 + rm,6 is 但 + 感覺 even though 但感 is not a word.
+            if numericPrefix, acceptPhraseOverScientificNumber(tone: nil, prefix: prefix, following: tail) {return true}
             raw=prefix;rawCursor=raw.count;freezeEnglish()
             guard engine.insert(tail.slots.reading) else {return false}
             closeCandidates()
@@ -705,18 +713,28 @@ public final class IMEComposer {
     /// Lowercase e is also ㄍ. An explicit tone (including Space for first
     /// tone) or a candidate request can complete a dictionary phrase after
     /// the numeric parser has provisionally combined both syllables.
-    private func acceptPhraseOverScientificNumber(tone: Character?) -> Bool {
+    private func acceptPhraseOverScientificNumber(tone: Character?, prefix: String? = nil, following: PhoneticBuffer? = nil) -> Bool {
+        let number = prefix ?? raw
         guard !settings.englishOnly, rawCursor == raw.count,
-              let marker = raw.firstIndex(of: "e"), NumericInputPolicy.isScientificNumber(raw) else { return false }
-        let first = PhoneticBuffer(String(raw[..<marker]))
-        var second = PhoneticBuffer(String(raw[marker...]))
+              let marker = number.firstIndex(of: "e"), NumericInputPolicy.isScientificNumber(number) else { return false }
+        let first = PhoneticBuffer(String(number[..<marker]))
+        var second = PhoneticBuffer(String(number[marker...]))
         if let tone { second.append(tone) }
         guard first.hasExplicitTone, first.slots.isCompleteSyllable,
               first.strictOrder || (settings.bopomofoPriority && first.hasUniqueCategories),
               second.strictOrder, second.slots.isCompleteSyllable,
-              engine.canRead(first.slots.reading + "-" + second.slots.reading),
-              engine.canRead(second.slots.reading), engine.insert(first.slots.reading) else { return false }
-        if acceptReading(second.slots.reading, sourceKeys: second.rawText) { return true }
+              engine.canRead(second.slots.reading) else { return false }
+        if let following {
+            guard second.hasExplicitTone, following.slots.isCompleteSyllable,
+                  engine.canRead(second.slots.reading + "-" + following.slots.reading) else { return false }
+        } else if !engine.canRead(first.slots.reading + "-" + second.slots.reading) { return false }
+        guard engine.insert(first.slots.reading) else { return false }
+        if let following {
+            if engine.insert(second.slots.reading) {
+                if acceptReading(following.slots.reading, sourceKeys: following.rawText) { return true }
+                _ = engine.backspace()
+            }
+        } else if acceptReading(second.slots.reading, sourceKeys: second.rawText) { return true }
         _ = engine.backspace()
         return false
     }
@@ -840,9 +858,23 @@ public final class IMEComposer {
         revisableSyllable=nil
         if !raw.isEmpty && rawCursor<raw.count {var c=Array(raw);c.remove(at:rawCursor);raw=String(c);if raw.isEmpty {englishIntentLatched=false};return true}
         if !engine.state.readings.isEmpty && engine.state.cursor<engine.state.readings.count {return engine.deleteForward()}
-        guard !right.isEmpty else {return false}
-        thaw(right.removeFirst(),atEnd:false)
-        return deleteForward()
+        // At the marked end, never let the host delete unmarked text.
+        // Edit the parked suffix in place. Thawing it can replace the live
+        // engine or raw buffer on the left side of the caret.
+        guard !right.isEmpty else {return hasComposition}
+        var segment=right.removeFirst()
+        if !segment.piece.text.isEmpty {segment.piece.text.removeFirst()}
+        if !segment.readings.isEmpty {
+            segment.readings.removeFirst()
+            var pins=[Int:String]()
+            for (start,text) in segment.pinned {
+                if start>0 {pins[start-1]=text}
+                else if text.count>1 {pins[0]=String(text.dropFirst())}
+            }
+            segment.pinned=pins
+        }
+        if !segment.piece.text.isEmpty {right.insert(segment,at:0)}
+        return true
     }
     private func thaw(_ segment:Segment,atEnd:Bool) {
         if !segment.readings.isEmpty {engine.restore(readings:segment.readings,pinned:segment.pinned,cursor:atEnd ? segment.readings.count : 0)}
@@ -858,7 +890,11 @@ public final class IMEComposer {
     private func moveLeft()->Bool {
         revisableSyllable=nil
         if !raw.isEmpty && rawCursor>0 {rawCursor -= 1;return true}
-        if !raw.isEmpty {return true}
+        if !raw.isEmpty {
+            guard rawDisplay==raw, !left.isEmpty || engine.state.cursor>0 else {return true}
+            right.insert(Segment(piece:TextPiece(raw,kind:.english)),at:0)
+            raw="";rawCursor=0;englishIntentLatched=false
+        }
         if !engine.state.readings.isEmpty && engine.state.cursor>0 {engine.moveCursor(to:engine.state.cursor-1);return true}
         guard !left.isEmpty else {return hasComposition}
         parkActive(intoRight:true)
@@ -879,7 +915,10 @@ public final class IMEComposer {
     private func moveRight()->Bool {
         revisableSyllable=nil
         if !raw.isEmpty && rawCursor<raw.count {rawCursor += 1;return true}
-        if !raw.isEmpty {return true}
+        if !raw.isEmpty {
+            guard rawDisplay==raw, !right.isEmpty || engine.state.cursor<engine.state.readings.count else {return true}
+            freezeEnglish(recordUsage:false)
+        }
         if !engine.state.readings.isEmpty && engine.state.cursor<engine.state.readings.count {engine.moveCursor(to:engine.state.cursor+1);return true}
         guard !right.isEmpty else {return hasComposition}
         parkActive(intoRight:false)
@@ -1028,10 +1067,6 @@ public final class IMEComposer {
         items=vocabulary.filteredSnippets(snippetFilter).enumerated().map{CandidateItem(id:$0.offset,text:$0.element.text,annotation:$0.element.shortcut)}
         selected=0;expanded=false
     }
-    private func showContinuations() {
-        items=continuations().enumerated().map{CandidateItem(id:$0.offset,text:$0.element,annotation:"接續")}
-        if !items.isEmpty {candidateMode = .continuation;selected=0;expanded=false}
-    }
     private func handleCandidateKey(_ key:KeyStroke)->Bool {
         let count=max(1,items.count),per=max(4,settings.candidateKeys.count)
         switch key.action {
@@ -1045,6 +1080,8 @@ public final class IMEComposer {
         case .pageUp:selected=max(0,selected-per*(expanded ? settings.expandedColumns : 1));return true
         case .pageDown:selected=min(items.count-1,selected+per*(expanded ? settings.expandedColumns : 1));return true
         case .enter:if items.indices.contains(selected) {chooseCandidate(id:items[selected].id)};return true
+        case .deleteForward:
+            closeCandidates();return deleteForward()
         case .backspace:
             if candidateMode == .snippets && !snippetFilter.isEmpty {snippetFilter.removeLast();refreshSnippets();return true}
             closeCandidates();return backspace()

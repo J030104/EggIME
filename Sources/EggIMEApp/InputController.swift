@@ -10,7 +10,7 @@ enum HeKeyEventAdapter {
         switch event.keyCode {
         case 36, 76: action = .enter
         case 48: action = .tab
-        case 51: action = .backspace
+        case 51: action = flags.contains(.function) ? .deleteForward : .backspace
         case 117: action = .deleteForward
         case 53: action = .escape
         case 123: action = .left

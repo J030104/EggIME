@@ -165,3 +165,59 @@ private func hostFlush(_ composer:IMEComposer) {composer.commitForHost()}
     #expect(output=="你");#expect(callbacks==1)
     #expect(!composer.hasComposition)
 }
+
+@Test func markedForwardDeleteAtEveryCaret() {
+    let (c,dir)=hostComposer();defer {try? FileManager.default.removeItem(at:dir)}
+    c.settings.rightArrowAcceptsPrediction=false
+    let del=KeyStroke(.deleteForward,keyCode:117)
+    #expect(!c.handle(del))
+    for keys in ["su3cl3","Hello","su3cl3,","Hello(","su3cl3`","Hello`su3cl3","su3cl3`Hello","abc`def","su3`cl3","👩‍💻`🙂"] {
+        c.cancel();hostType(keys,on:c)
+        let original=c.snapshot.text
+        for distance in 0...original.count {
+            c.cancel();hostType(keys,on:c)
+            for _ in 0..<distance {_=c.handle(KeyStroke(.left))}
+            var expected=original
+            let offset=original.count-distance
+            let caret=original.prefix(offset).utf16.count
+            #expect(c.snapshot.cursorUTF16==caret,"\(keys) left \(distance)")
+            for _ in 0...distance {
+                let active = !expected.isEmpty
+                if expected.count>offset {expected.remove(at:expected.index(expected.startIndex,offsetBy:offset))}
+                let handled=c.handle(del)
+                #expect(handled==active,"\(keys) at \(offset)")
+                #expect(c.snapshot.text==expected,"\(keys) at \(offset)")
+                #expect(c.snapshot.cursorUTF16==caret,"\(keys) at \(offset)")
+            }
+        }
+    }
+}
+
+@Test func asciiGraveAndTildeInMarkedText() {
+    let (c,dir)=hostComposer();defer {try? FileManager.default.removeItem(at:dir)}
+    for keys in ["`","```","~","Hello`","su3cl3`"] {
+        c.cancel();hostType(keys,on:c)
+        #expect(c.snapshot.text==keys.replacingOccurrences(of:"su3cl3",with:"你好"))
+    }
+}
+
+@Test func shiftReturnCommitsBeforeClientNewline() {
+    let (c,dir)=hostComposer();defer {try? FileManager.default.removeItem(at:dir)}
+    var commits=[String]();c.onCommit={commits.append($0)}
+    for prediction in [true,false] {
+        c.settings.chinesePredictionEnabled=prediction
+        for keys in ["","su3cl3","Hello","su3cl3`","u3ru/","su3cl3Hello"] {
+            for menu in [false,true] {
+                c.cancel();commits=[];hostType(keys,on:c)
+                if menu && !keys.isEmpty {_=c.handle(KeyStroke(.down))}
+                let visible=c.snapshot.text
+                let handled=c.handle(KeyStroke(.enter,keyCode:36,shift:true))
+                #expect(!handled)
+                #expect(!c.hasComposition)
+                #expect(commits==(keys.isEmpty ? [] : [keys=="u3ru/" ? "已經" : visible]))
+                #expect(!c.handle(KeyStroke(.enter,keyCode:36,shift:true)))
+                #expect(commits.count==(keys.isEmpty ? 0 : 1))
+            }
+        }
+    }
+}

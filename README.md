@@ -4,7 +4,7 @@
   <p><strong>中文、English，一句話順順打。</strong></p>
   <p>熟悉的大千注音 · 中英混輸 · Tab 英文補全</p>
   <p>
-    <a href="https://github.com/J030104/EggIME/releases/latest"><img src="https://img.shields.io/badge/下載-v1.2.7-F7CA40?style=for-the-badge&labelColor=29251C" alt="下載 v1.2.7"></a>
+    <a href="https://github.com/J030104/EggIME/releases/latest"><img src="https://img.shields.io/badge/下載-v1.2.8-F7CA40?style=for-the-badge&labelColor=29251C" alt="下載 v1.2.8"></a>
     <a href="#快速開始"><img src="https://img.shields.io/badge/macOS-Apple_silicon-29251C?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple silicon"></a>
   </p>
   <p><a href="#看它怎麼打">看實際操作</a> · <a href="#快速開始">安裝</a> · <a href="docs/DEVELOPMENT.md">原始碼與建置</a></p>
@@ -24,7 +24,7 @@
 
 ### 1 手動下載與安裝
 
-1. [下載最新版本](https://github.com/J030104/EggIME/releases/latest)的 `EggIME-1.2.7-macOS-arm64.zip` 與 `SHA256SUMS.txt`，放在同一個資料夾。
+1. [下載最新版本](https://github.com/J030104/EggIME/releases/latest)的 `EggIME-1.2.8-macOS-arm64.zip` 與 `SHA256SUMS.txt`，放在同一個資料夾。
 2. 更新舊版時，先切到 **ABC／英文**。開啟「活動監視器」，搜尋 `EggIME`，選取後按停止 →「結束」。
 3. 開啟「終端機」，先在 ZIP 與 checksum 所在資料夾核對：
 
@@ -32,12 +32,12 @@
 cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt
 ```
 
-確認顯示 **EggIME-1.2.7-macOS-arm64.zip: OK** 才繼續；其他版本的 OK 不算。若失敗或找不到檔案，先停止。瀏覽器若將 checksum 更名為 `SHA256SUMS (1).txt`，請改用這次下載檔的實際名稱。
+確認顯示 **EggIME-1.2.8-macOS-arm64.zip: OK** 才繼續；其他版本的 OK 不算。若失敗或找不到檔案，先停止。瀏覽器若將 checksum 更名為 `SHA256SUMS (1).txt`，請改用這次下載檔的實際名稱。
 
 核對成功後，完整解壓縮 ZIP，再執行安裝。
 
 ```sh
-cd ~/Downloads/EggIME-1.2.7-macOS-arm64 && bash ./install.command
+cd ~/Downloads/EggIME-1.2.8-macOS-arm64 && bash ./install.command
 ```
 
 下載或解壓位置不同時請改用實際路徑。不要使用 `sudo`，也不要另外下載建置工具。安裝位置是 `~/Library/Input Methods/EggIME.app`，舊版會備份，設定與詞彙保留。這裡直接以 Bash 執行已核對的安裝腳本；你同樣需要信任其原始碼與來源。

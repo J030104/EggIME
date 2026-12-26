@@ -55,6 +55,7 @@ private func punctuationType(_ keys: String, on composer: IMEComposer) {
     var exactPassed=0, exactFailed=0, symbolPassed=0, symbolFailed=0
     for fixture in fixtures {
         composer.cancel(); output=""
+        settings.backtickBehavior = fixture.kind == "symbolList" ? 0 : IMESettings().backtickBehavior
         settings.halfWidthPunctuation=fixture.halfWidth
         settings.bopomofoOutput=fixture.bopomofoOutput
         composer.settings=settings
@@ -241,6 +242,7 @@ private struct PendingPunctuationFixture: Decodable {
     var output="";composer.onCommit={output += $0}
     var rows:[[String:Any]]=[]
     for fixture in fixtures {
+        composer.settings.backtickBehavior = fixture.kind == "symbolList" ? 0 : IMESettings().backtickBehavior
         composer.cancel();output="";punctuationType(fixture.prefixKeys+"u3ru/",on:composer)
         let pendingBeforeExit=composer.snapshot.text
         _=composer.handle(KeyStroke(.text(fixture.text),keyCode:fixture.keyCode,shift:fixture.shift))
